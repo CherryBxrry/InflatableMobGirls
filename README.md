@@ -47,6 +47,14 @@
 
 ---
 
+## Recipes
+
+![Bellows recipe preview](docs/recipes/inflatablemobgirls_bellows.png)
+
+![Soul chocolate recipe preview](docs/recipes/inflatablemobgirls_soul_chocolate.png)
+
+---
+
 ## Compatibility
 
 - **Supported Minecraft versions:** **1.20.1**, **26.1.2**, **26.2**.  
