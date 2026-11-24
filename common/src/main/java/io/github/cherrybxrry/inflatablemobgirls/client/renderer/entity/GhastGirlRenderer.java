@@ -6,7 +6,7 @@ import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.GhastGirlMod
 import io.github.cherrybxrry.inflatablemobgirls.client.renderer.entity.layers.GhastGirlRopesLayer;
 import io.github.cherrybxrry.inflatablemobgirls.client.renderer.entity.state.GhastGirlRenderState;
 import io.github.cherrybxrry.inflatablemobgirls.entity.ghastgirl.GhastGirl;
-import io.github.cherrybxrry.inflatablemobgirls.enums.client.ModEquipmentLayerTypes;
+import io.github.cherrybxrry.inflatablemobgirls.init.ModEquipmentLayerTypes;
 import io.github.cherrybxrry.inflatablemobgirls.init.client.ModModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

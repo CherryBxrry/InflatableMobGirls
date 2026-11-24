@@ -6,7 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
 
-public class Constants {
+public final class Constants {
     public static final String MOD_ID = "inflatablemobgirls";
     public static final String MOD_NAME = "Inflatable Mob Girls";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);

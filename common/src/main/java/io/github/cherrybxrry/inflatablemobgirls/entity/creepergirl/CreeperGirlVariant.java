@@ -17,24 +17,24 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public record CreeperGirlVariant(AssetInfo adultInfo, AssetInfo babyInfo,
+public record CreeperGirlVariant(AssetInfo info, AssetInfo minionInfo,
                                  SpawnPrioritySelectors spawnConditions) implements PriorityProvider<SpawnContext, SpawnCondition> {
     public static final Codec<CreeperGirlVariant> DIRECT_CODEC = RecordCodecBuilder.create((i) -> i.group(
-                    AssetInfo.CODEC.fieldOf("assets").forGetter(CreeperGirlVariant::adultInfo),
-                    AssetInfo.CODEC.fieldOf("baby_assets").forGetter(CreeperGirlVariant::babyInfo),
+                    AssetInfo.CODEC.fieldOf("assets").forGetter(CreeperGirlVariant::info),
+                    AssetInfo.CODEC.fieldOf("minion_assets").forGetter(CreeperGirlVariant::minionInfo),
                     SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").forGetter(CreeperGirlVariant::spawnConditions))
             .apply(i, CreeperGirlVariant::new)
     );
     public static final Codec<CreeperGirlVariant> NETWORK_CODEC = RecordCodecBuilder.create((i) -> i.group(
-                    AssetInfo.CODEC.fieldOf("assets").forGetter(CreeperGirlVariant::adultInfo),
-                    AssetInfo.CODEC.fieldOf("baby_assets").forGetter(CreeperGirlVariant::babyInfo))
+                    AssetInfo.CODEC.fieldOf("assets").forGetter(CreeperGirlVariant::info),
+                    AssetInfo.CODEC.fieldOf("minion_assets").forGetter(CreeperGirlVariant::minionInfo))
             .apply(i, CreeperGirlVariant::new)
     );
     public static final Codec<Holder<CreeperGirlVariant>> CODEC = RegistryFixedCodec.create(ModRegistries.CREEPER_GIRL_VARIANT);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<CreeperGirlVariant>> STREAM_CODEC = ByteBufCodecs.holderRegistry(ModRegistries.CREEPER_GIRL_VARIANT);
 
-    private CreeperGirlVariant(AssetInfo adultInfo, AssetInfo babyInfo) {
-        this(adultInfo, babyInfo, SpawnPrioritySelectors.EMPTY);
+    private CreeperGirlVariant(AssetInfo info, AssetInfo minionInfo) {
+        this(info, minionInfo, SpawnPrioritySelectors.EMPTY);
     }
 
     @Override

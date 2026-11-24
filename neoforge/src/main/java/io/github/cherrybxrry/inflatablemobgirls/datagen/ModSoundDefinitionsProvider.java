@@ -15,89 +15,89 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
     @Override
     public void registerSounds() {
         // Overworld
-        addSubtitled(ModSounds.CREEPER_GIRL_BABY_BELLY_AMBIENCE.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_BELLY_AMBIENT_MINION.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/baby_belly_ambience0")),
-                        sound(Constants.id("creeper_girl/baby_belly_ambience1")),
-                        sound(Constants.id("creeper_girl/baby_belly_ambience2")),
-                        sound(Constants.id("creeper_girl/baby_belly_ambience3"))
+                        sound(Constants.id("mob/creeper_girl_minion/belly_ambient1")),
+                        sound(Constants.id("mob/creeper_girl_minion/belly_ambient2")),
+                        sound(Constants.id("mob/creeper_girl_minion/belly_ambient3")),
+                        sound(Constants.id("mob/creeper_girl_minion/belly_ambient4"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_BABY_DEFLATE.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_DEFLATE_MINION.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/baby_deflate"))
+                        sound(Constants.id("mob/creeper_girl_minion/deflate"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_BABY_INFLATE.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_INFLATE_MINION.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/baby_inflate"))
+                        sound(Constants.id("mob/creeper_girl_minion/inflate"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_BABY_POPPING.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_POP_MINION.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/baby_popping"))
+                        sound(Constants.id("mob/creeper_girl_minion/pop"))
                 ));
 
-        addSubtitled(ModSounds.CREEPER_GIRL_BELLY_AMBIENCE1.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_BELLY_AMBIENT1.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/belly_ambience1_0")),
-                        sound(Constants.id("creeper_girl/belly_ambience1_1")),
-                        sound(Constants.id("creeper_girl/belly_ambience1_2")),
-                        sound(Constants.id("creeper_girl/belly_ambience1_3"))
+                        sound(Constants.id("mob/creeper_girl/stage1/ambient1")),
+                        sound(Constants.id("mob/creeper_girl/stage1/ambient2")),
+                        sound(Constants.id("mob/creeper_girl/stage1/ambient3")),
+                        sound(Constants.id("mob/creeper_girl/stage1/ambient4"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_BELLY_AMBIENCE2.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_BELLY_AMBIENT2.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/belly_ambience2_0")),
-                        sound(Constants.id("creeper_girl/belly_ambience2_1")),
-                        sound(Constants.id("creeper_girl/belly_ambience2_2"))
+                        sound(Constants.id("mob/creeper_girl/stage2/ambient1")),
+                        sound(Constants.id("mob/creeper_girl/stage2/ambient2")),
+                        sound(Constants.id("mob/creeper_girl/stage2/ambient3"))
                 ));
         addSubtitled(ModSounds.CREEPER_GIRL_DEFLATE.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/deflate"))
+                        sound(Constants.id("mob/creeper_girl/deflate"))
                 ));
         addSubtitled(ModSounds.CREEPER_GIRL_INFLATE.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/inflate"))
+                        sound(Constants.id("mob/creeper_girl/inflate"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_POPPING.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_POP.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/popping"))
+                        sound(Constants.id("mob/creeper_girl/pop"))
                 ));
-        addSubtitled(ModSounds.CREEPER_GIRL_POPPING_CHARGED.id(), definition()
+        addSubtitled(ModSounds.CREEPER_GIRL_CHARGED_POP.id(), definition()
                 .with(
-                        sound(Constants.id("creeper_girl/popping_charged"))
+                        sound(Constants.id("mob/creeper_girl/pop_charged"))
                 ));
 
         // Nether
-        addSubtitled(ModSounds.GHAST_GIRL_BELLY_AMBIENCE.id(), definition()
+        addSubtitled(ModSounds.GHAST_GIRL_BELLY_AMBIENT.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/belly_ambience0")),
-                        sound(Constants.id("ghast_girl/belly_ambience1")),
-                        sound(Constants.id("ghast_girl/belly_ambience2")),
-                        sound(Constants.id("ghast_girl/belly_ambience3")),
-                        sound(Constants.id("ghast_girl/belly_ambience4")),
-                        sound(Constants.id("ghast_girl/belly_ambience5"))
+                        sound(Constants.id("mob/ghast_girl/belly_ambient1")),
+                        sound(Constants.id("mob/ghast_girl/belly_ambient2")),
+                        sound(Constants.id("mob/ghast_girl/belly_ambient3")),
+                        sound(Constants.id("mob/ghast_girl/belly_ambient4")),
+                        sound(Constants.id("mob/ghast_girl/belly_ambient5")),
+                        sound(Constants.id("mob/ghast_girl/belly_ambient6"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_PUMP1.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_pump1"))
+                        sound(Constants.id("mob/ghast_girl/inflate_pump1"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_PUMP2.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_pump2"))
+                        sound(Constants.id("mob/ghast_girl/inflate_pump2"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_PUMP3.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_pump3"))
+                        sound(Constants.id("mob/ghast_girl/inflate_pump3"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_VENT1.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_vent1"))
+                        sound(Constants.id("mob/ghast_girl/inflate_vent1"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_VENT2.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_vent2"))
+                        sound(Constants.id("mob/ghast_girl/inflate_vent2"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_VENT3.id(), definition()
                 .with(
-                        sound(Constants.id("ghast_girl/inflate_vent3"))
+                        sound(Constants.id("mob/ghast_girl/inflate_vent3"))
                 ));
 
         // End

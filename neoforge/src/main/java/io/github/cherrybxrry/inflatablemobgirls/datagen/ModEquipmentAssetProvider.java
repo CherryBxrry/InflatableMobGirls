@@ -1,7 +1,7 @@
 package io.github.cherrybxrry.inflatablemobgirls.datagen;
 
 import io.github.cherrybxrry.inflatablemobgirls.Constants;
-import io.github.cherrybxrry.inflatablemobgirls.enums.client.ModEquipmentLayerTypes;
+import io.github.cherrybxrry.inflatablemobgirls.init.ModEquipmentLayerTypes;
 import net.minecraft.client.data.models.EquipmentAssetProvider;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.data.PackOutput;

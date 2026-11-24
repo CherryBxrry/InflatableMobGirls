@@ -1,6 +1,6 @@
 package io.github.cherrybxrry.inflatablemobgirls.client.model.entity;
 
-import io.github.cherrybxrry.inflatablemobgirls.client.animation.definitions.BabyCreeperGirlAnimation;
+import io.github.cherrybxrry.inflatablemobgirls.client.animation.definitions.CreeperGirlMinionAnimation;
 import io.github.cherrybxrry.inflatablemobgirls.client.renderer.entity.state.CreeperGirlRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
-public class BabyCreeperGirlModel extends CreeperGirlModel {
+public class CreeperGirlMinionModel extends CreeperGirlBaseModel {
     private final ModelPart neck;
     private final ModelPart head;
 
@@ -37,8 +37,8 @@ public class BabyCreeperGirlModel extends CreeperGirlModel {
     private final KeyframeAnimation inflateCharged2Animation;
     private final KeyframeAnimation inflateCharged3Animation;
 
-    public BabyCreeperGirlModel(ModelPart root) {
-        super(root, BabyCreeperGirlAnimation.WALK, BabyCreeperGirlAnimation.ATTACK);
+    public CreeperGirlMinionModel(ModelPart root) {
+        super(root, CreeperGirlMinionAnimation.WALK, CreeperGirlMinionAnimation.ATTACK);
         this.neck = root
                 .getChild("root")
                 .getChild("body")
@@ -47,29 +47,29 @@ public class BabyCreeperGirlModel extends CreeperGirlModel {
                 .getChild("neck");
         this.head = this.neck.getChild("head");
 
-        this.idle0Animation = BabyCreeperGirlAnimation.IDLE0.bake(root);
-        this.idle1Animation = BabyCreeperGirlAnimation.IDLE1.bake(root);
-        this.idle2Animation = BabyCreeperGirlAnimation.IDLE2.bake(root);
+        this.idle0Animation = CreeperGirlMinionAnimation.IDLE0.bake(root);
+        this.idle1Animation = CreeperGirlMinionAnimation.IDLE1.bake(root);
+        this.idle2Animation = CreeperGirlMinionAnimation.IDLE2.bake(root);
 
-        this.idleCharged0Animation = BabyCreeperGirlAnimation.IDLE0.bake(root);
-        this.idleCharged1Animation = BabyCreeperGirlAnimation.IDLE2.bake(root);
-        this.idleCharged2Animation = BabyCreeperGirlAnimation.IDLE_CHARGED.bake(root);
+        this.idleCharged0Animation = CreeperGirlMinionAnimation.IDLE0.bake(root);
+        this.idleCharged1Animation = CreeperGirlMinionAnimation.IDLE2.bake(root);
+        this.idleCharged2Animation = CreeperGirlMinionAnimation.IDLE_CHARGED.bake(root);
 
-        this.sit0Animation = BabyCreeperGirlAnimation.SITTING0.bake(root);
-        this.sit1Animation = BabyCreeperGirlAnimation.SITTING1.bake(root);
-        this.sit2Animation = BabyCreeperGirlAnimation.SITTING2.bake(root);
+        this.sit0Animation = CreeperGirlMinionAnimation.SITTING0.bake(root);
+        this.sit1Animation = CreeperGirlMinionAnimation.SITTING1.bake(root);
+        this.sit2Animation = CreeperGirlMinionAnimation.SITTING2.bake(root);
 
-        this.sitCharged0Animation = BabyCreeperGirlAnimation.SITTING0.bake(root);
-        this.sitCharged1Animation = BabyCreeperGirlAnimation.SITTING2.bake(root);
-        this.sitCharged2Animation = BabyCreeperGirlAnimation.SITTING_CHARGED.bake(root);
+        this.sitCharged0Animation = CreeperGirlMinionAnimation.SITTING0.bake(root);
+        this.sitCharged1Animation = CreeperGirlMinionAnimation.SITTING2.bake(root);
+        this.sitCharged2Animation = CreeperGirlMinionAnimation.SITTING_CHARGED.bake(root);
 
-        this.inflate1Animation = BabyCreeperGirlAnimation.INFLATE1.bake(root);
-        this.inflate2Animation = BabyCreeperGirlAnimation.INFLATE2.bake(root);
-        this.inflate3Animation = BabyCreeperGirlAnimation.INFLATE3.bake(root);
+        this.inflate1Animation = CreeperGirlMinionAnimation.INFLATE1.bake(root);
+        this.inflate2Animation = CreeperGirlMinionAnimation.INFLATE2.bake(root);
+        this.inflate3Animation = CreeperGirlMinionAnimation.INFLATE3.bake(root);
 
-        this.inflateCharged1Animation = BabyCreeperGirlAnimation.INFLATE_CHARGED1.bake(root);
-        this.inflateCharged2Animation = BabyCreeperGirlAnimation.INFLATE_CHARGED2.bake(root);
-        this.inflateCharged3Animation = BabyCreeperGirlAnimation.INFLATE_CHARGED3.bake(root);
+        this.inflateCharged1Animation = CreeperGirlMinionAnimation.INFLATE_CHARGED1.bake(root);
+        this.inflateCharged2Animation = CreeperGirlMinionAnimation.INFLATE_CHARGED2.bake(root);
+        this.inflateCharged3Animation = CreeperGirlMinionAnimation.INFLATE_CHARGED3.bake(root);
     }
 
     @Override

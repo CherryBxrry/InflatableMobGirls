@@ -21,8 +21,10 @@ public final class ModLayerDefinitions {
         // Entities
         ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.CREEPER_GIRL, AdultCreeperGirlModel::createBodyLayer);
         ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.CREEPER_GIRL_BABY, BabyCreeperGirlModel::createBodyLayer);
+        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.CREEPER_GIRL, CreeperGirlModel::createBodyLayer);
+        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.CREEPER_GIRL_MINION, CreeperGirlMinionModel::createBodyLayer);
         ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.GHAST_GIRL, GhastGirlModel::createBodyLayer);
-        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.GHAST_GIRL_HARNESS, GhastGirlHarnessModel::createBodyLayer);
-        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.GHAST_GIRL_ROPES, GhastGirlRopesModel::createBodyLayer);
+        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.GHAST_GIRL_HARNESS, GhastGirlHarnessModel::createHarnessLayer);
+        ServicesClient.CLIENT_REGISTRY.registerModelLayer(ModModelLayers.GHAST_GIRL_ROPES, GhastGirlRopesModel::createRopesLayer);
     }
 }

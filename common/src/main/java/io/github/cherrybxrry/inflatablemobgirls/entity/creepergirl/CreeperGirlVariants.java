@@ -39,8 +39,8 @@ public class CreeperGirlVariants {
     private static void register(BootstrapContext<CreeperGirlVariant> context, ResourceKey<CreeperGirlVariant> name, String fileName, SpawnPrioritySelectors selectors) {
         Identifier normalTexture = Constants.id("entity/creeper_girl/" + fileName);
         Identifier chargedTexture = Constants.id("entity/creeper_girl/" + fileName + "_charged");
-        Identifier babyTexture = Constants.id("entity/creeper_girl/" + fileName + "_baby");
-        Identifier chargedBabyTexture = Constants.id("entity/creeper_girl/" + fileName + "_charged_baby");
+        Identifier minionTexture = Constants.id("entity/creeper_girl/" + fileName + "_minion");
+        Identifier chargedMinionTexture = Constants.id("entity/creeper_girl/" + fileName + "_charged_minion");
 
         context.register(
                 name,
@@ -50,8 +50,8 @@ public class CreeperGirlVariants {
                                 new ClientAsset.ResourceTexture(chargedTexture)
                         ),
                         new CreeperGirlVariant.AssetInfo(
-                                new ClientAsset.ResourceTexture(babyTexture),
-                                new ClientAsset.ResourceTexture(chargedBabyTexture)
+                                new ClientAsset.ResourceTexture(minionTexture),
+                                new ClientAsset.ResourceTexture(chargedMinionTexture)
                         ),
                         selectors
                 )

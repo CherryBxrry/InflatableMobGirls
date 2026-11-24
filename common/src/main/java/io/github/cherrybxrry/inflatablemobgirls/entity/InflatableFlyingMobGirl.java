@@ -29,7 +29,11 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
     public InflatableFlyingMobGirl(EntityType<? extends InflatableMobGirl> entityType, Level level) {
         super(entityType, level);
 
-        this.moveControl = new FlyingMoveControl<>(this, 10, false);
+        if (this.canFly()) {
+            this.setFlyingMovement();
+        } else {
+            this.setGroundMovement();
+        }
     }
 
     @Override
@@ -104,7 +108,7 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
 
     @Override
     protected boolean canFlyToOwner() {
-        return true;
+        return this.canFly();
     }
 
     public void travel(@NonNull Vec3 input) {
@@ -145,19 +149,17 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
     }
 
     protected static class HybridFollowOwnerGoal extends Goal {
-        private final InflatableFlyingMobGirl flyingMobGirl;
+        protected final InflatableFlyingMobGirl flyingMobGirl;
+        protected final double speedModifier;
+        protected final float startDistance;
+        protected final float stopDistance;
         private @Nullable LivingEntity owner;
-        private final double speedModifier;
-        private PathNavigation navigation;
-        private int timeToRecalcPath;
-        private final float stopDistance;
-        private final float startDistance;
         private float oldWaterCost;
+        private int timeToRecalcPath;
 
         public HybridFollowOwnerGoal(InflatableFlyingMobGirl flyingMobGirl, double speedModifier, float startDistance, float stopDistance) {
             this.flyingMobGirl = flyingMobGirl;
             this.speedModifier = speedModifier;
-            this.navigation = flyingMobGirl.getNavigation();
             this.startDistance = startDistance;
             this.stopDistance = stopDistance;
             this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
@@ -181,7 +183,7 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
         }
 
         public boolean canContinueToUse() {
-            if (this.navigation.isDone()) {
+            if (this.flyingMobGirl.getNavigation().isDone()) {
                 return false;
             } else {
                 return !this.flyingMobGirl.unableToMoveToOwner() && !(this.owner != null && this.flyingMobGirl.distanceToSqr(this.owner) <= (double) (this.stopDistance * this.stopDistance));
@@ -196,17 +198,12 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
 
         public void stop() {
             this.owner = null;
-            this.navigation.stop();
+            this.flyingMobGirl.getNavigation().stop();
             this.flyingMobGirl.setPathfindingMalus(PathType.WATER, this.oldWaterCost);
         }
 
         public void tick() {
             if (this.owner == null) return;
-
-            if (this.navigation != this.flyingMobGirl.getNavigation()) {
-                this.navigation.stop();
-                this.navigation = this.flyingMobGirl.getNavigation();
-            }
 
             boolean isOwnerFarAway = this.flyingMobGirl.shouldTryTeleportToOwner();
             if (!isOwnerFarAway) {
@@ -218,7 +215,7 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
                 if (isOwnerFarAway) {
                     this.flyingMobGirl.tryToTeleportToOwner();
                 } else {
-                    this.navigation.moveTo(this.owner, this.speedModifier);
+                    this.flyingMobGirl.getNavigation().moveTo(this.owner, this.speedModifier);
                 }
             }
         }
@@ -234,7 +231,7 @@ public abstract class InflatableFlyingMobGirl extends InflatableMobGirl {
                 Vec3 wanderDirection = this.mob.getViewVector(0.0F);
                 int xzDist = 8;
                 Vec3 groundBasedPosition = HoverRandomPos.getPos(this.mob, xzDist, 7, wanderDirection.x, wanderDirection.z, ((float) Math.PI / 2F), 3, 1);
-                return groundBasedPosition != null ? groundBasedPosition : AirAndWaterRandomPos.getPos(this.mob, 8, 4, -2, wanderDirection.x, wanderDirection.z, (double) ((float) Math.PI / 2F));
+                return groundBasedPosition != null ? groundBasedPosition : AirAndWaterRandomPos.getPos(this.mob, 8, 4, -2, wanderDirection.x, wanderDirection.z, (float) Math.PI / 2F);
             } else {
                 return super.getPosition();
             }

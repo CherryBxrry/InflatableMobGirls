@@ -423,6 +423,12 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         return false;
     }
 
+    protected int applyRandomStageOnSpawn() {
+        int randomStage = this.getRandom().nextIntBetweenInclusive(0, this.getMaxStage());
+        this.setStage(randomStage);
+        return randomStage;
+    }
+
     static {
         DATA_INFLATE_TICKS = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.LONG);
         DATA_LAST_INFLATE_TICK = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.LONG);
@@ -436,6 +442,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
      */
     @Override
     public SpawnGroupData finalizeSpawn(@NonNull ServerLevelAccessor level, @NonNull DifficultyInstance difficulty, @NonNull EntitySpawnReason spawnReason, SpawnGroupData groupData) {
+        this.applyRandomStageOnSpawn();
         this.setBaby(false);
         this.resetLastInflateTickToFullInflated(level.getLevel().getGameTime());
         return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
@@ -511,7 +518,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
 
         public InflateGoal(InflatableMobGirl entity) {
             this.entity = entity;
-            this.setFlags(EnumSet.of(Flag.MOVE));
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
         @Override

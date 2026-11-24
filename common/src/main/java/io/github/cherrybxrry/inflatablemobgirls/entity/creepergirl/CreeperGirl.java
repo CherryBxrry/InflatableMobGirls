@@ -91,11 +91,11 @@ public class CreeperGirl extends InflatableMobGirl {
     public static final float LEASH_OFFSET = 0.24F;
 
     // Baby hitbox scales
-    public static final float BABY_STAND_HEIGHT = 0.95F;
-    public static final float BABY_SIT_HEIGHT = 0.8F;
-    public static final float BABY_EYE_OFFSET = 0.25F;
-    public static final float BABY_WIDTH = 0.5F;
-    public static final float BABY_LEASH_OFFSET = 0.16F;
+    public static final float MINION_STAND_HEIGHT = 0.95F;
+    public static final float MINION_SIT_HEIGHT = 0.8F;
+    public static final float MINION_EYE_OFFSET = 0.25F;
+    public static final float MINION_WIDTH = 0.5F;
+    public static final float MINION_LEASH_OFFSET = 0.16F;
 
     // Attack animation lengths (ticks)
     public static final int ATTACK_LENGTH = 10;
@@ -105,11 +105,11 @@ public class CreeperGirl extends InflatableMobGirl {
     private static final boolean DEFAULT_REGENERATING = false;
     private static final boolean DEFAULT_CHARGED = false;
     private static final byte DEFAULT_EXPLOSION_RADIUS = 3;
-    private static final byte DEFAULT_EXPLOSION_RADIUS_BABY = 2;
+    private static final byte DEFAULT_EXPLOSION_RADIUS_MINION = 2;
 
     // Speed modifier for babies
-    private static final Identifier SPEED_MODIFIER_BABY_ID = Constants.id("baby");
-    private static final AttributeModifier SPEED_MODIFIER_BABY;
+    private static final Identifier SPEED_MODIFIER_MINION_ID = Constants.id("minion");
+    private static final AttributeModifier SPEED_MODIFIER_MINION;
 
     private static final byte MAX_STAGE = (byte) 3;
     private final static int REGEN_BIT = 1 << 9;
@@ -118,7 +118,7 @@ public class CreeperGirl extends InflatableMobGirl {
     // ==============================
     // Instance fields
     // ==============================
-    private int explosionRadius = this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_BABY : DEFAULT_EXPLOSION_RADIUS;
+    private int explosionRadius = this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_MINION : DEFAULT_EXPLOSION_RADIUS;
     private boolean droppedSkulls;
 
     // Animations
@@ -232,9 +232,10 @@ public class CreeperGirl extends InflatableMobGirl {
         this.goalSelector.addGoal(3, new MeleeAttackAnimatedGoal(this, 1.2D, true));
         this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.2D, this::isFood, false));
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1.0F));
-        this.goalSelector.addGoal(7, new CreeperGirlLookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(7, new CreeperGirlRandomLookAroundGoal(this));
+        this.goalSelector.addGoal(6, new FollowParentGoal(this, 1.1D));
+        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0F));
+        this.goalSelector.addGoal(8, new CreeperGirlLookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(9, new CreeperGirlRandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
@@ -281,7 +282,7 @@ public class CreeperGirl extends InflatableMobGirl {
     protected void readAdditionalSaveData(@NonNull ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setCharged(input.getBooleanOr(TAG_CHARGED, this.isCharged()));
-        this.explosionRadius = input.getByteOr(TAG_EXPLOSION_RADIUS, this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_BABY : DEFAULT_EXPLOSION_RADIUS);
+        this.explosionRadius = input.getByteOr(TAG_EXPLOSION_RADIUS, this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_MINION : DEFAULT_EXPLOSION_RADIUS);
         this.setRegenerating(input.getBooleanOr(TAG_REGENERATING, this.isRegenerating()));
 
         VariantUtils.readVariant(input, ModRegistries.CREEPER_GIRL_VARIANT).ifPresent(this::setVariant);
@@ -309,7 +310,7 @@ public class CreeperGirl extends InflatableMobGirl {
 
     public Identifier getTexture() {
         CreeperGirlVariant variant = this.getVariant().value();
-        CreeperGirlVariant.AssetInfo assetInfo = this.isBaby() ? variant.babyInfo() : variant.adultInfo();
+        CreeperGirlVariant.AssetInfo assetInfo = this.isBaby() ? variant.minionInfo() : variant.info();
 
         if (this.isCharged()) {
             return assetInfo.charged().texturePath();
@@ -360,12 +361,12 @@ public class CreeperGirl extends InflatableMobGirl {
         if (this.isRegenerating()) return null;
 
         if (this.isBaby()) {
-            return 0 < this.getStage() && this.getStage() < 3 ? ModSounds.CREEPER_GIRL_BABY_BELLY_AMBIENCE.get() : null;
+            return 0 < this.getStage() && this.getStage() < 3 ? ModSounds.CREEPER_GIRL_BELLY_AMBIENT_MINION.get() : null;
         }
 
         return switch (this.getStage()) {
-            case 1 -> ModSounds.CREEPER_GIRL_BELLY_AMBIENCE1.get();
-            case 2 -> ModSounds.CREEPER_GIRL_BELLY_AMBIENCE2.get();
+            case 1 -> ModSounds.CREEPER_GIRL_BELLY_AMBIENT1.get();
+            case 2 -> ModSounds.CREEPER_GIRL_BELLY_AMBIENT2.get();
             default -> null;
         };
     }
@@ -438,9 +439,9 @@ public class CreeperGirl extends InflatableMobGirl {
         if (!this.level().isClientSide()) {
             AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
             if (speed != null) {
-                speed.removeModifier(SPEED_MODIFIER_BABY_ID);
+                speed.removeModifier(SPEED_MODIFIER_MINION_ID);
                 if (this.isBaby()) {
-                    speed.addTransientModifier(SPEED_MODIFIER_BABY);
+                    speed.addTransientModifier(SPEED_MODIFIER_MINION);
                 }
             }
         }
@@ -454,15 +455,20 @@ public class CreeperGirl extends InflatableMobGirl {
     }
 
     @Override
-    public AgeableMob getBreedOffspring(@NonNull ServerLevel serverLevel, @NonNull AgeableMob ageableMob) {
-        return new CreeperGirl(ModEntityTypes.CREEPER_GIRL.get(), serverLevel);
+    public AgeableMob getBreedOffspring(@NonNull ServerLevel serverLevel, @NonNull AgeableMob partner) {
+        CreeperGirl minion = ModEntityTypes.CREEPER_GIRL.get().create(serverLevel, EntitySpawnReason.BREEDING);
+        if (minion != null && partner instanceof CreeperGirl partnerCreeperGirl) {
+            minion.setVariant(this.random.nextBoolean() ? this.getVariant() : partnerCreeperGirl.getVariant());
+        }
+
+        return minion;
     }
 
     /**
      * Adjusts leash placement.
      */
     public @NotNull Vec3 getLeashOffset() {
-        return new Vec3(0.0F, (this.getEyeHeight() - (this.isBaby() ? BABY_LEASH_OFFSET : LEASH_OFFSET)), 0);
+        return new Vec3(0.0F, (this.getEyeHeight() - (this.isBaby() ? MINION_LEASH_OFFSET : LEASH_OFFSET)), 0);
     }
 
     @Override
@@ -477,13 +483,13 @@ public class CreeperGirl extends InflatableMobGirl {
 
     @Override
     protected @NonNull EntityDimensions getStandingDimensions() {
-        EntityDimensions adultDimensions;
-        EntityDimensions babyDimensions = EntityDimensions.scalable(BABY_WIDTH, BABY_STAND_HEIGHT).withEyeHeight(BABY_STAND_HEIGHT - BABY_EYE_OFFSET);
+        EntityDimensions dimensions;
+        EntityDimensions minionDimensions = EntityDimensions.scalable(MINION_WIDTH, MINION_STAND_HEIGHT).withEyeHeight(MINION_STAND_HEIGHT - MINION_EYE_OFFSET);
 
         if (this.isRegenerating() && !this.isBaby()) {
             int stage = this.getStage();
 
-            adultDimensions = switch (stage) {
+            dimensions = switch (stage) {
                 case 3 -> EntityDimensions.scalable(WIDTH, REGEN0_HEIGHT).withEyeHeight(REGEN0_HEIGHT);
                 case 2 ->
                         EntityDimensions.scalable(WIDTH, STAND_REGEN1_HEIGHT).withEyeHeight(STAND_REGEN1_HEIGHT - EYE_OFFSET);
@@ -492,21 +498,21 @@ public class CreeperGirl extends InflatableMobGirl {
                 default -> EntityDimensions.scalable(WIDTH, STAND_HEIGHT).withEyeHeight(STAND_HEIGHT - EYE_OFFSET);
             };
         } else {
-            adultDimensions = EntityDimensions.scalable(WIDTH, STAND_HEIGHT).withEyeHeight(STAND_HEIGHT - EYE_OFFSET);
+            dimensions = EntityDimensions.scalable(WIDTH, STAND_HEIGHT).withEyeHeight(STAND_HEIGHT - EYE_OFFSET);
         }
 
-        return this.isBaby() ? babyDimensions : adultDimensions;
+        return this.isBaby() ? minionDimensions : dimensions;
     }
 
     @Override
     protected @NonNull EntityDimensions getSittingDimensions() {
-        EntityDimensions adultDimensions;
-        EntityDimensions babyDimensions = EntityDimensions.scalable(BABY_WIDTH, BABY_SIT_HEIGHT).withEyeHeight(BABY_SIT_HEIGHT - BABY_EYE_OFFSET);
+        EntityDimensions dimensions;
+        EntityDimensions minionDimensions = EntityDimensions.scalable(MINION_WIDTH, MINION_SIT_HEIGHT).withEyeHeight(MINION_SIT_HEIGHT - MINION_EYE_OFFSET);
 
         if (this.isRegenerating() && !this.isBaby()) {
             int stage = this.getStage();
 
-            adultDimensions = switch (stage) {
+            dimensions = switch (stage) {
                 case 3 -> EntityDimensions.scalable(WIDTH, REGEN0_HEIGHT).withEyeHeight(REGEN0_HEIGHT);
                 case 2 ->
                         EntityDimensions.scalable(WIDTH, SIT_REGEN1_HEIGHT).withEyeHeight(SIT_REGEN1_HEIGHT - EYE_OFFSET);
@@ -515,10 +521,15 @@ public class CreeperGirl extends InflatableMobGirl {
                 default -> EntityDimensions.scalable(WIDTH, SIT_HEIGHT).withEyeHeight(SIT_HEIGHT - EYE_OFFSET);
             };
         } else {
-            adultDimensions = EntityDimensions.scalable(WIDTH, SIT_HEIGHT).withEyeHeight(SIT_HEIGHT - EYE_OFFSET);
+            dimensions = EntityDimensions.scalable(WIDTH, SIT_HEIGHT).withEyeHeight(SIT_HEIGHT - EYE_OFFSET);
         }
 
-        return this.isBaby() ? babyDimensions : adultDimensions;
+        return this.isBaby() ? minionDimensions : dimensions;
+    }
+
+    @Override
+    protected @NonNull EntityDimensions getDefaultDimensions(@NonNull Pose pose) {
+        return this.isBaby() ? EntityDimensions.scalable(MINION_WIDTH, MINION_STAND_HEIGHT).withEyeHeight(MINION_STAND_HEIGHT - MINION_EYE_OFFSET) : EntityDimensions.scalable(WIDTH, STAND_HEIGHT).withEyeHeight(STAND_HEIGHT - EYE_OFFSET);
     }
 
     // ==============================
@@ -593,11 +604,11 @@ public class CreeperGirl extends InflatableMobGirl {
                 if (!this.isRegenerating()) {
                     if (health <= inflateThreshold) {
                         this.setStage(stage + 1);
-                        this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_BABY_POPPING.get() : ModSounds.CREEPER_GIRL_BABY_INFLATE.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_POPPING_CHARGED.get() : ModSounds.CREEPER_GIRL_POPPING.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));
+                        this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_POP_MINION.get() : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_CHARGED_POP.get() : ModSounds.CREEPER_GIRL_POP.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));
                         this.inflateForLength(this.isBaby() ? (this.isMaxStage() ? 46 : 16) : this.isMaxStage() ? (this.isCharged() ? 52 : 46) : 36);
                     } else if (health > deflateThreshold) {
                         this.setStage(stage - 1);
-                        this.playSound(this.isBaby() ? ModSounds.CREEPER_GIRL_BABY_DEFLATE.get() : ModSounds.CREEPER_GIRL_DEFLATE.get());
+                        this.playSound(this.isBaby() ? ModSounds.CREEPER_GIRL_DEFLATE_MINION.get() : ModSounds.CREEPER_GIRL_DEFLATE.get());
                     }
                 } else {
                     if (this.shouldStopRegenerating()) this.setRegenerating(false);
@@ -780,6 +791,11 @@ public class CreeperGirl extends InflatableMobGirl {
         return super.killedEntity(level, entity, source);
     }
 
+    @Override
+    protected int applyRandomStageOnSpawn() {
+        return -1;
+    }
+
     /**
      * Called when the entity is spawned naturally.
      * Assigns variant based on spawn biome.
@@ -823,7 +839,7 @@ public class CreeperGirl extends InflatableMobGirl {
         DATA_REGENERATING = SynchedEntityData.defineId(CreeperGirl.class, EntityDataSerializers.BOOLEAN);
         DATA_VARIANT_ID = SynchedEntityData.defineId(CreeperGirl.class, ModEntityDataSerializers.CREEPER_GIRL_VARIANT.get());
 
-        SPEED_MODIFIER_BABY = new AttributeModifier(SPEED_MODIFIER_BABY_ID, 0.5F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        SPEED_MODIFIER_MINION = new AttributeModifier(SPEED_MODIFIER_MINION_ID, 0.5F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     /**

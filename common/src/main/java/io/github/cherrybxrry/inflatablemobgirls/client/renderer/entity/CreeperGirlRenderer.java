@@ -1,8 +1,8 @@
 package io.github.cherrybxrry.inflatablemobgirls.client.renderer.entity;
 
-import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.AdultCreeperGirlModel;
-import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.BabyCreeperGirlModel;
 import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.CreeperGirlModel;
+import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.CreeperGirlMinionModel;
+import io.github.cherrybxrry.inflatablemobgirls.client.model.entity.CreeperGirlBaseModel;
 import io.github.cherrybxrry.inflatablemobgirls.client.renderer.entity.state.CreeperGirlRenderState;
 import io.github.cherrybxrry.inflatablemobgirls.entity.creepergirl.CreeperGirl;
 import io.github.cherrybxrry.inflatablemobgirls.init.client.ModModelLayers;
@@ -11,9 +11,9 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 
-public class CreeperGirlRenderer extends AgeableMobRenderer<CreeperGirl, CreeperGirlRenderState, CreeperGirlModel> {
+public class CreeperGirlRenderer extends AgeableMobRenderer<CreeperGirl, CreeperGirlRenderState, CreeperGirlBaseModel> {
     public CreeperGirlRenderer(EntityRendererProvider.Context context) {
-        super(context, new AdultCreeperGirlModel(context.bakeLayer(ModModelLayers.CREEPER_GIRL)), new BabyCreeperGirlModel(context.bakeLayer(ModModelLayers.CREEPER_GIRL_BABY)), CreeperGirl.WIDTH);
+        super(context, new CreeperGirlModel(context.bakeLayer(ModModelLayers.CREEPER_GIRL)), new CreeperGirlMinionModel(context.bakeLayer(ModModelLayers.CREEPER_GIRL_MINION)), CreeperGirl.WIDTH);
     }
 
     @Override

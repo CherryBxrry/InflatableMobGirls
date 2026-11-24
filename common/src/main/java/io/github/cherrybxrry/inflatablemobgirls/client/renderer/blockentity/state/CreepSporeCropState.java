@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.AnimationState;
 
 public class CreepSporeCropState extends BlockEntityRenderState {
-    private static final Identifier DEFAULT_TEXTURE = Constants.id("textures/entity/creeper_girl/creeper_girl_baby.png");
+    private static final Identifier DEFAULT_TEXTURE = Constants.id("textures/entity/creeper_girl/creeper_girl_minion.png");
 
     public float ageInTicks;
     public int age = 0;

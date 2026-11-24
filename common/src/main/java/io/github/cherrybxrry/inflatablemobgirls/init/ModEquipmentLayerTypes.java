@@ -1,4 +1,4 @@
-package io.github.cherrybxrry.inflatablemobgirls.enums.client;
+package io.github.cherrybxrry.inflatablemobgirls.init;
 
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 

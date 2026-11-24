@@ -122,7 +122,7 @@ public class CreepSporeBlockEntity extends BlockEntity {
     }
 
     public Identifier getTexture() {
-        return this.getVariant().value().babyInfo().normal().texturePath();
+        return this.getVariant().value().minionInfo().normal().texturePath();
     }
 
     @Override

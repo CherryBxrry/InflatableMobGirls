@@ -39,6 +39,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -80,11 +81,11 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     public static final float EYE_OFFSET = 0.6F;
     public static final float BLIMP_EYE_OFFSET = 0.8F;
     public static final float BLIMP_SITTING_EYE_OFFSET = 2.8F;
-    public static final float WIDTH = 1.99F;
+    public static final float WIDTH = 1.25F;
     public static final float BLIMP_WIDTH = 2.99F;
     public static final float LEASH_OFFSET = 0.24F;
 
-    private static final byte MAX_STAGE = (byte) 2;
+    private static final byte MAX_STAGE = (byte) 3;
 
     private int kickTime = 0;
     private int rangedCooldown = 0;
@@ -220,7 +221,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         this.goalSelector.addGoal(6, new TemptGoal(this, 1.2D, this::isFood, false, 7.0F));
         this.goalSelector.addGoal(7, new WaterAvoidingHybridWanderGoal(this, 1.0F));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 16.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
@@ -307,7 +308,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.getStage() > 0 ? ModSounds.GHAST_GIRL_BELLY_AMBIENCE.get() : null;
+        return this.getStage() > 0 ? ModSounds.GHAST_GIRL_BELLY_AMBIENT.get() : null;
     }
 
     @Override
@@ -668,7 +669,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             this.setRot(yRot, rotation.x);
             this.yRotO = this.yBodyRot = this.yHeadRot = yRot;
         } else {
-            this.setRot(rotation.y, (this.getPassengers().size() > 1 && !this.isMaxStage()) ? 0 :  rotation.x);
+            this.setRot(rotation.y, (this.getPassengers().size() > 1 && !this.isMaxStage()) ? 0 : rotation.x);
             this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
         }
     }
@@ -735,7 +736,8 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
     @Override
     public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float damage) {
-        if (this.getControllingPassenger() instanceof Player controlling && controlling == source.getEntity()) return false;
+        if (this.getControllingPassenger() instanceof Player controlling && controlling == source.getEntity())
+            return false;
 
         if (isReflectedFireball(source)) {
             super.hurtServer(level, source, 1000.0F);
@@ -878,6 +880,13 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         return level.getBlockState(pos.below()).is(Blocks.NETHERRACK) ? 10.0F : -level.getPathfindingCostFromLightLevels(pos);
     }
 
+    @Override
+    protected int applyRandomStageOnSpawn() {
+        int randomStage = super.applyRandomStageOnSpawn();
+        this.setFuelLevel(FUEL_PER_STAGE * randomStage);
+        return randomStage;
+    }
+
     // ==============================
     //   Synced Data Registration
     // ==============================
@@ -1002,16 +1011,19 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     }
 
     private static class GhastGirlShootFireballGoal extends Goal {
-        private final GhastGirl ghastGirl;
-        private final float attackRadiusSqr;
-        private final float stopDistanceSqr;
+        protected static final long COOLDOWN_BETWEEN_CAN_USE_CHECKS = 20L;
+        protected final GhastGirl ghastGirl;
         private final double speedModifier;
-        public int chargeTime;
-
-        private int seeTime;
+        protected final float attackRadiusSqr;
+        protected final float stopDistanceSqr;
+        protected long lastCanUseCheck;
+        private Path path;
         private boolean strafingClockwise;
         private boolean strafingBackwards;
+        private int seeTime;
         private int strafingTime = -1;
+        private int ticksUntilNextPathRecalculation;
+        public int chargeTime;
 
         public GhastGirlShootFireballGoal(GhastGirl ghastGirl, float attackRadius, double speedModifier) {
             this(ghastGirl, attackRadius, 0, speedModifier);
@@ -1027,6 +1039,28 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         }
 
         public boolean canUse() {
+            long time = this.ghastGirl.level().getGameTime();
+            if (time - this.lastCanUseCheck < COOLDOWN_BETWEEN_CAN_USE_CHECKS) {
+                return false;
+            } else {
+                this.lastCanUseCheck = time;
+                LivingEntity target = this.ghastGirl.getTarget();
+
+                if (target == null) return false;
+                else if (this.ghastGirl.getFuelLevel() <= 0) return false;
+                else if (this.ghastGirl.isVehicle()) return false;
+                else if (this.unableToMove()) return false;
+
+                this.calculatePath(target);
+                return this.ghastGirl.isMaxStage() ||
+                        this.stopDistanceSqr == 0 ||
+                        this.ghastGirl.distanceToSqr(target) > this.stopDistanceSqr ||
+                        this.cannotPathfindToTarget();
+            }
+        }
+
+        @Override
+        public boolean canContinueToUse() {
             LivingEntity target = this.ghastGirl.getTarget();
 
             if (target == null) return false;
@@ -1034,7 +1068,18 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             else if (this.ghastGirl.isVehicle()) return false;
             else if (this.unableToMove()) return false;
 
-            return this.ghastGirl.isMaxStage() || this.stopDistanceSqr == 0 || this.ghastGirl.distanceToSqr(target) > this.stopDistanceSqr;
+            return this.ghastGirl.isMaxStage() ||
+                    this.stopDistanceSqr == 0 ||
+                    this.ghastGirl.distanceToSqr(target) > this.stopDistanceSqr ||
+                    this.cannotPathfindToTarget();
+        }
+
+        private void calculatePath(LivingEntity target) {
+            this.path = this.ghastGirl.getNavigation().createPath(target, 0);
+        }
+
+        private boolean cannotPathfindToTarget() {
+            return !(this.path != null && this.path.canReach());
         }
 
         private boolean unableToMove() {
@@ -1043,6 +1088,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
         public void start() {
             this.chargeTime = 0;
+            this.ticksUntilNextPathRecalculation = 0;
         }
 
         public void stop() {
@@ -1052,6 +1098,10 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             }
 
             this.seeTime = 0;
+            this.strafingTime = -1;
+            this.chargeTime = 0;
+            this.path = null;
+
             this.ghastGirl.setCharging(false);
             this.ghastGirl.navigation.stop();
         }
@@ -1063,7 +1113,6 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         public void tick() {
             LivingEntity target = this.ghastGirl.getTarget();
             if (target == null) return;
-
             this.ghastGirl.getLookControl().setLookAt(target, 10, this.ghastGirl.getMaxHeadXRot());
 
             double targetDistSqr = this.ghastGirl.distanceToSqr(target.getX(), target.getY(), target.getZ());
@@ -1079,12 +1128,37 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
                 --this.seeTime;
             }
 
-            if (!(targetDistSqr > (double) this.attackRadiusSqr) && this.seeTime >= 20) {
+            boolean newPathAvailable = false;
+
+            this.ticksUntilNextPathRecalculation = Math.max(this.ticksUntilNextPathRecalculation - 1, 0);
+            if (this.ticksUntilNextPathRecalculation <= 0) {
+                this.ticksUntilNextPathRecalculation = 4 + this.ghastGirl.getRandom().nextInt(7);
+                this.calculatePath(target);
+                newPathAvailable = this.path != null;
+
+                double targetDistanceSqr = this.ghastGirl.distanceToSqr(target);
+                if (targetDistanceSqr > (double)1024.0F) {
+                    this.ticksUntilNextPathRecalculation += 10;
+                } else if (targetDistanceSqr > (double)256.0F) {
+                    this.ticksUntilNextPathRecalculation += 5;
+                }
+
+                if (!newPathAvailable) {
+                    this.ticksUntilNextPathRecalculation += 15;
+                }
+
+                this.ticksUntilNextPathRecalculation = this.adjustedTickDelay(this.ticksUntilNextPathRecalculation);
+            }
+
+            boolean wasStrafing = this.strafingTime >= 0;
+            if (targetDistSqr <= (double) this.attackRadiusSqr && this.seeTime >= 20 && !this.cannotPathfindToTarget()) {
                 this.ghastGirl.getNavigation().stop();
                 ++this.strafingTime;
             } else {
-                this.ghastGirl.getNavigation().moveTo(target, this.speedModifier);
                 this.strafingTime = -1;
+
+                if ((newPathAvailable || wasStrafing) && this.path != null)
+                    this.ghastGirl.getNavigation().moveTo(this.path, this.speedModifier);
             }
 
             if (this.strafingTime >= 20) {
