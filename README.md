@@ -64,6 +64,6 @@
 
 ## Credits
 
-- [**bARTek**](https://x.com/Irritator_Fan): for the mod concept, Ghast Girl and Creeper Girl models.
-- [**CherryBxrry**](https://x.com/CherryMcBerry): for design, code, and maintenance.
-
+- [**bARTek**](https://x.com/Irritator_Fan): Creator of the mod concept, Ghast Girl and Creeper Girl models, mechanics, and sound.
+- [**CherryBxrry**](https://x.com/CherryMcBerry): Design, code, and maintenance.
+- [**Jared (@jaredlll08)**](https://github.com/jaredlll08): Creator of MultiLoader Template, which provided the original Fabric/NeoForge multi-loader Gradle scaffold for this project.

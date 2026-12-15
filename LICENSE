@@ -1,41 +1,151 @@
+INFLATABLE MOB GIRLS
+FREE REDISTRIBUTION LICENCE
+Version 1.0
+
 Copyright (c) 2026 CherryBxrry
 
-Permission is granted to use, install, and modify this software for personal,
-educational, and non-commercial purposes.
+1. DEFINITIONS
 
-You may:
-- Use the mod in Minecraft.
-- Modify the source code for personal use.
-- Contribute changes through pull requests if the project is publicly hosted.
+"Covered Software" means the original source code and software created by CherryBxrry for the
+Inflatable Mob Girls project, including modifications and additions made by CherryBxrry, but only
+to the extent that CherryBxrry owns or is authorised to license the applicable rights.
+
+"Project Copy" means any copy of the Covered Software, whether in source-code form, compiled form,
+or as part of a modified version.
+
+"Third-Party Material" means material that is not owned by CherryBxrry, including third-party code,
+artwork, models, textures, sounds, libraries, template material, and contributions from other
+authors.
+
+2. PERMISSION
+
+Subject to the conditions of this licence, CherryBxrry grants you a worldwide, royalty-free,
+non-exclusive licence to:
+
+- Use and run the Covered Software.
+- Copy and modify the Covered Software.
+- Create forks, modifications, and derivative works.
+- Distribute original or modified Project Copies in source-code or compiled form.
+- Include Project Copies in freely available modpacks and other free distributions.
+
+These permissions apply provided that you comply with the conditions of this licence.
+
+3. NO SELLING OR CHARGING FOR COPIES
 
 You may NOT:
-- Sell this mod or any modified version of it.
-- Charge money for downloading or accessing this mod.
-- Include this mod in any paid product or service.
-- Sell source code, compiled builds, or assets derived from this project.
-- Reupload compiled versions of this mod while the original project is actively
-  maintained by the copyright holder.
-- Remove or alter copyright notices.
 
-Reuploads
+- Sell, resell, rent, or lease a Project Copy.
+- Charge money for downloading, obtaining, installing, or accessing a Project Copy.
+- Require payment, a subscription, a paid membership, or a purchase as a condition of obtaining or
+  accessing a Project Copy.
+- Place a Project Copy behind a paywall.
+- Include a Project Copy in a paid bundle or product where payment is required to obtain or access
+  that copy.
+- Sell modified versions, forks, or compiled builds of the Covered Software.
 
-Reuploading compiled versions of this mod is only permitted if one of the
-following conditions is met:
+These restrictions apply regardless of whether the Project Copy is original or modified, and
+regardless of whether you are the person who originally compiled or modified it.
 
-1. The copyright holder has publicly transferred maintenance of the project to
-   another person or organization; or
+Renaming a payment as a donation, tip, membership fee, support payment, or similar charge does not
+make it permissible when that payment is required to obtain or access a Project Copy.
 
-2. The copyright holder has publicly declared the project abandoned or has not
-   released updates or responded to reasonable maintenance requests for at least
-   12 consecutive months.
+4. PERMITTED ACTIVITIES
 
-Forks created for continued maintenance under these conditions must clearly
-credit the original author and state that they are unofficial continuations.
+Provided that you do not charge for the Project Copy itself or require payment to obtain or access
+it, this licence permits:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- Hosting free downloads on mod distribution platforms.
+- Including the mod in freely available modpacks.
+- Creating and distributing free forks and modified versions.
+- Running Minecraft servers that use the mod, including monetised servers.
+- Publishing videos, streams, screenshots, reviews, and tutorials featuring the mod, including
+  monetised content.
+- Receiving optional donations or support payments that are not required to obtain or access a
+  Project Copy.
+- Using ordinary ad-supported hosting or distribution platforms, provided that the Project Copy
+  remains freely accessible.
+
+5. REDISTRIBUTION CONDITIONS
+
+When redistributing a Project Copy, whether modified or unmodified, you must:
+
+- Include a copy of this licence.
+- Preserve existing copyright notices and author credits.
+- Clearly identify modifications you have made.
+- Not claim to be the original creator of the Covered Software.
+- Not imply that CherryBxrry endorses or officially supports your fork, modification, or
+  distribution.
+
+Modified versions containing Covered Software must retain the restrictions of this licence for that
+Covered Software.
+
+You may include additional original material under separate terms, but you may not remove or weaken
+the restrictions applying to the Covered Software.
+
+6. CONTRIBUTIONS
+
+Contributors retain copyright ownership of their own contributions.
+
+Unless otherwise agreed in writing, contributors must expressly agree to make their contributions
+available under this licence before those contributions are incorporated into the project.
+
+Contributors must only submit material that they own or are authorised to contribute.
+
+Nothing in this section transfers ownership of a contributor's work to CherryBxrry.
+
+7. THIRD-PARTY MATERIAL
+
+This licence applies only to Covered Software.
+
+It does not grant rights to Third-Party Material, override third-party licences, or revoke
+permissions already granted by another rights holder.
+
+Third-Party Material remains subject to its respective copyright, licence, and permissions.
+
+In particular:
+
+- Material originating from the MultiLoader Template remains subject to the applicable CC0 1.0
+  permissions.
+- Models, artwork, or other material created by other contributors remain subject to their
+  respective rights and permissions.
+- Third-party libraries and dependencies remain subject to their own licences.
+
+Refer to THIRD_PARTY_NOTICES.md for additional information.
+
+Artwork and models created by CherryBxrry may be subject to a separate licence. Refer to
+ASSETS-LICENSE.md for the applicable terms.
+
+8. NAMES AND TRADEMARKS
+
+This licence does not grant permission to use CherryBxrry's name, project branding, logos, or other
+trademarks to imply endorsement, sponsorship, or official affiliation.
+
+Redistributors must clearly identify unofficial forks and modified versions as unofficial.
+
+9. TERMINATION
+
+Your permissions under this licence terminate automatically if you fail to comply with its
+conditions.
+
+If you correct a violation, your permissions may be reinstated by CherryBxrry in writing.
+
+Termination does not affect the rights of people who have received valid permissions under this
+licence and have complied with its conditions.
+
+10. DISCLAIMER OF WARRANTY
+
+THE COVERED SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE SOFTWARE OR ITS USE, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+
+11. RESERVED RIGHTS
+
+All rights not expressly granted by this licence are reserved.
+
+Nothing in this licence prevents CherryBxrry from separately licensing material they own under
+different terms, granting additional permissions, or distributing the project through official
+channels.

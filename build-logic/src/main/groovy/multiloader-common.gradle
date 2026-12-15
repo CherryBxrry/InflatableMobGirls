@@ -17,6 +17,18 @@ tasks.withType(Jar).configureEach {
     from(rootProject.file('LICENSE')) {
         rename { "${it}_${mod_name}" }
     }
+
+    from(rootProject.file('ASSETS-LICENSE.md')) {
+        into 'META-INF/licenses'
+    }
+
+    from(rootProject.file('THIRD_PARTY_NOTICES.md')) {
+        into 'META-INF/licenses'
+    }
+
+    from(rootProject.file('LICENSES')) {
+        into 'META-INF/licenses'
+    }
 }
 
 jar {
@@ -73,7 +85,7 @@ processResources {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifactId base.archivesName.get()
+            artifactId = base.archivesName.get()
             from components.java
         }
     }
