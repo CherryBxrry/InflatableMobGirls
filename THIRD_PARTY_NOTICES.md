@@ -32,6 +32,10 @@ The project README credits bARTek for:
 - The original Inflatable Mob Girls concept.
 - The Creeper Girl model.
 - The Ghast Girl model.
+- The Creeper Girl sound files excluding deflate.ogg.
+- The Ghast Girl sound files.
+- The original Creeper Girl mechanics idea.
+- The original Ghast Girl mechanics idea.
 
 These materials are not covered by CherryBxrry's artwork licence.
 
