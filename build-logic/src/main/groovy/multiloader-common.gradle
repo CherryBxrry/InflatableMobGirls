@@ -18,16 +18,12 @@ tasks.withType(Jar).configureEach {
         rename { "${it}_${mod_name}" }
     }
 
-    from(rootProject.file('ASSETS-LICENSE.md')) {
-        into 'META-INF/licenses'
-    }
+    from(rootProject.file('ASSETS-LICENSE.md'))
 
-    from(rootProject.file('THIRD_PARTY_NOTICES.md')) {
-        into 'META-INF/licenses'
-    }
+    from(rootProject.file('THIRD_PARTY_NOTICES.md'))
 
     from(rootProject.file('LICENSES')) {
-        into 'META-INF/licenses'
+        into 'LICENSES'
     }
 }
 
