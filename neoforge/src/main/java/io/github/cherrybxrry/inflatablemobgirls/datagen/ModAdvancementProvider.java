@@ -143,7 +143,8 @@ public class ModAdvancementProvider extends AdvancementProvider {
         static {
             MOB_GIRLS = List.of(
                     ModEntityTypes.CREEPER_GIRL.get(),
-                    ModEntityTypes.GHAST_GIRL.get()
+                    ModEntityTypes.GHAST_GIRL.get(),
+                    ModEntityTypes.BLAZE_GIRL.get()
             );
         }
     }
