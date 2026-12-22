@@ -1,0 +1,52 @@
+{
+  "item.inflatablemobgirls.bellows": "Bellows",
+  "item.inflatablemobgirls.creeper_girl_head": "Creeper Girl Head",
+  "item.inflatablemobgirls.creepspore": "Creeper Spore",
+  "item.inflatablemobgirls.soul_chocolate": "Soul Chocolate",
+
+  "item.inflatablemobgirls.blaze_girl_spawn_egg": "Blaze Girl Spawn Egg",
+  "item.inflatablemobgirls.creeper_girl_spawn_egg": "Creeper Girl Spawn Egg",
+  "item.inflatablemobgirls.creeper_girl_minion_spawn_egg": "Creeper Girl Minion Spawn Egg",
+  "item.inflatablemobgirls.ender_girl_spawn_egg": "Enderwoman Spawn Egg",
+  "item.inflatablemobgirls.ghast_girl_spawn_egg": "Ghast Girl Spawn Egg",
+
+  "block.inflatablemobgirls.creeper_girl_head": "Creeper Girl Head",
+  "block.inflatablemobgirls.creeper_girl_wall_head": "Creeper Girl Head",
+  "block.inflatablemobgirls.creepspore_plant": "Creeper Spore Plant",
+  "block.inflatablemobgirls.creepshroom": "Creepshroom",
+  "block.inflatablemobgirls.creepshroom_block": "Creepshroom Block",
+  "block.inflatablemobgirls.creepshroom_stem_block": "Creepshroom Stem Block",
+  "block.inflatablemobgirls.nether_vent": "Nether Vent",
+  "block.inflatablemobgirls.potted_creepshroom": "Potted Creepshroom",
+
+  "entity.inflatablemobgirls.blaze_girl": "Blaze Girl",
+  "entity.inflatablemobgirls.creeper_girl": "Creeper Girl",
+  "entity.inflatablemobgirls.creeper_girl_minion": "Creeper Girl Minion",
+  "entity.inflatablemobgirls.ender_girl": "Enderwoman",
+  "entity.inflatablemobgirls.ghast_girl": "Ghast Girl",
+
+  "creativemodetab.inflatablemobgirls_mobs_tab": "Inflatable Mob Girls",
+  "creativemodetab.inflatablemobgirls_items_tab": "Inflatable Mob Girls Items",
+
+  "sounds.inflatablemobgirls.creeper_girl_inflate": "Creeper Girl Inflates",
+  "sounds.inflatablemobgirls.creeper_girl_deflate": "Creeper Girl Deflates",
+  "sounds.inflatablemobgirls.creeper_girl_popping": "Creeper Girl is Popping",
+  "sounds.inflatablemobgirls.creeper_girl_popping_charged": "Creeper Girl is Popping Violently",
+  "sounds.inflatablemobgirls.creeper_girl_belly_ambience1": "Creeper Girl's belly gurgles quietly",
+  "sounds.inflatablemobgirls.creeper_girl_belly_ambience2": "Creeper Girl's belly gurgles unhappily",
+  "sounds.inflatablemobgirls.creeper_girl_minion_inflate": "Creeper Girl Minion Inflates",
+  "sounds.inflatablemobgirls.creeper_girl_minion_deflate": "Creeper Girl Minion Deflates",
+  "sounds.inflatablemobgirls.creeper_girl_minion_popping": "Creeper Girl Minion is Popping",
+  "sounds.inflatablemobgirls.creeper_girl_minion_belly_ambience": "Creeper Girl's belly gurgles quietly",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_pump1": "Ghast Girl's Belly Rhythmically Swells",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_pump2": "Ghast Girl's Belly Rhythmically Swells Larger",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_pump3": "Ghast Girl's Belly Rhythmically Swells To Max Capacity",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_vent1": "Ghast Girl's Belly Gently Swells",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_vent2": "Ghast Girl's Belly Gently Swells Larger",
+  "sounds.inflatablemobgirls.ghast_girl_inflate_vent3": "Ghast Girl's Belly Gently Swells To Max Capacity",
+  "sounds.inflatablemobgirls.ghast_girl_belly_ambience": "Ghast Girl's belly gurgles quietly",
+
+  "key.category.inflatablemobgirls.inflatablemobgirls": "Inflatable Mob Girls",
+  "key.inflatablemobgirls.ascend": "Ascend Mount",
+  "key.inflatablemobgirls.descend": "Descend Mount"
+}

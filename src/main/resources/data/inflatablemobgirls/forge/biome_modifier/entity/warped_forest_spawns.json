@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warped_forest"
+  ],
+  "spawners": [
+    {
+      "type": "inflatablemobgirls:ender_girl",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

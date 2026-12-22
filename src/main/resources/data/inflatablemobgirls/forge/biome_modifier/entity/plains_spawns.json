@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#inflatablemobgirls:is_plains",
+  "spawners": {
+    "type": "inflatablemobgirls:creeper_girl",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

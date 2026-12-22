@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,high_pressure=false,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 90
+    },
+    "facing=east,high_pressure=false,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 90
+    },
+    "facing=east,high_pressure=true,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 90
+    },
+    "facing=east,high_pressure=true,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 90
+    },
+    "facing=north,high_pressure=false,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent"
+    },
+    "facing=north,high_pressure=false,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent"
+    },
+    "facing=north,high_pressure=true,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent"
+    },
+    "facing=north,high_pressure=true,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent"
+    },
+    "facing=south,high_pressure=false,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 180
+    },
+    "facing=south,high_pressure=false,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 180
+    },
+    "facing=south,high_pressure=true,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 180
+    },
+    "facing=south,high_pressure=true,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": 180
+    },
+    "facing=west,high_pressure=false,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": -90
+    },
+    "facing=west,high_pressure=false,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": -90
+    },
+    "facing=west,high_pressure=true,waterlogged=false": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": -90
+    },
+    "facing=west,high_pressure=true,waterlogged=true": {
+      "model": "inflatablemobgirls:block/nether_vent",
+      "y": -90
+    }
+  }
+}

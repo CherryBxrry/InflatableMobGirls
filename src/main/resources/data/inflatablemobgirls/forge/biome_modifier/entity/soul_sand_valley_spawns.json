@@ -1,0 +1,20 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:soul_sand_valley"
+  ],
+  "spawners": [
+    {
+      "type": "inflatablemobgirls:blaze_girl",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "inflatablemobgirls:ender_girl",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

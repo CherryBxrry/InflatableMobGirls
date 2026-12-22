@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_creepshroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "inflatablemobgirls:creepshroom"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "inflatablemobgirls:creepspore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_creepshroom",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "inflatablemobgirls:creepspore"
+    ]
+  },
+  "sends_telemetry_event": false
+}

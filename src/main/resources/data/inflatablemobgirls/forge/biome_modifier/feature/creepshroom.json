@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#inflatablemobgirls:is_plains",
+  "features": "inflatablemobgirls:creepshroom_placed",
+  "step": "vegetal_decoration"
+}
