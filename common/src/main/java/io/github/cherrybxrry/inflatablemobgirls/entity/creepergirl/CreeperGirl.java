@@ -108,7 +108,9 @@ public class CreeperGirl extends InflatableMobGirl {
     private static final byte DEFAULT_EXPLOSION_RADIUS_MINION = 2;
 
     // Speed modifier for babies
-    private static final Identifier SPEED_MODIFIER_MINION_ID = Constants.id("minion");
+    private static final Identifier ATTACK_DAMAGE_MODIFIER_MINION_ID = Constants.id("minion_attack_damage");
+    private static final Identifier SPEED_MODIFIER_MINION_ID = Constants.id("minion_movement_speed");
+    private static final AttributeModifier ATTACK_DAMAGE_MODIFIER_MINION;
     private static final AttributeModifier SPEED_MODIFIER_MINION;
 
     private static final byte MAX_STAGE = (byte) 3;
@@ -117,8 +119,9 @@ public class CreeperGirl extends InflatableMobGirl {
 
     // ==============================
     // Instance fields
+    // Instance fields
     // ==============================
-    private int explosionRadius = this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_MINION : DEFAULT_EXPLOSION_RADIUS;
+    private int explosionRadius = DEFAULT_EXPLOSION_RADIUS;
     private boolean droppedSkulls;
 
     // Animations
@@ -436,12 +439,23 @@ public class CreeperGirl extends InflatableMobGirl {
     public void setAge(int newAge) {
         super.setAge(newAge);
 
+        this.explosionRadius = this.isBaby()
+                ? DEFAULT_EXPLOSION_RADIUS_MINION
+                : DEFAULT_EXPLOSION_RADIUS;
+
         if (!this.level().isClientSide()) {
             AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+            AttributeInstance attackDamage = this.getAttribute(Attributes.ATTACK_DAMAGE);
             if (speed != null) {
                 speed.removeModifier(SPEED_MODIFIER_MINION_ID);
                 if (this.isBaby()) {
                     speed.addTransientModifier(SPEED_MODIFIER_MINION);
+                }
+            }
+            if (attackDamage != null) {
+                attackDamage.removeModifier(ATTACK_DAMAGE_MODIFIER_MINION_ID);
+                if (this.isBaby()) {
+                    attackDamage.addTransientModifier(ATTACK_DAMAGE_MODIFIER_MINION);
                 }
             }
         }
@@ -459,6 +473,11 @@ public class CreeperGirl extends InflatableMobGirl {
         CreeperGirl minion = ModEntityTypes.CREEPER_GIRL.get().create(serverLevel, EntitySpawnReason.BREEDING);
         if (minion != null && partner instanceof CreeperGirl partnerCreeperGirl) {
             minion.setVariant(this.random.nextBoolean() ? this.getVariant() : partnerCreeperGirl.getVariant());
+
+            if (this.isTame()) {
+                minion.setOwnerReference(this.getOwnerReference());
+                minion.setTame(true, true);
+            }
         }
 
         return minion;
@@ -839,6 +858,7 @@ public class CreeperGirl extends InflatableMobGirl {
         DATA_REGENERATING = SynchedEntityData.defineId(CreeperGirl.class, EntityDataSerializers.BOOLEAN);
         DATA_VARIANT_ID = SynchedEntityData.defineId(CreeperGirl.class, ModEntityDataSerializers.CREEPER_GIRL_VARIANT.get());
 
+        ATTACK_DAMAGE_MODIFIER_MINION = new AttributeModifier(ATTACK_DAMAGE_MODIFIER_MINION_ID, -0.5F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         SPEED_MODIFIER_MINION = new AttributeModifier(SPEED_MODIFIER_MINION_ID, 0.5F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
