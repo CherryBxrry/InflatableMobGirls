@@ -48,6 +48,11 @@ public final class ModItems {
             properties -> new Item(properties.food(ModFoods.SOUL_CHOCOLATE, ModConsumables.SOUL_CHOCOLATE))
     );
 
+    public static final RegistryHandle<Item> BLAZE_GIRL_SPAWN_EGG = registerSpawnEgg(
+            "blaze_girl_spawn_egg",
+            ModEntityTypes.BLAZE_GIRL::get
+    );
+
     public static final RegistryHandle<Item> CREEPER_GIRL_SPAWN_EGG = registerSpawnEgg(
             "creeper_girl_spawn_egg",
             ModEntityTypes.CREEPER_GIRL::get

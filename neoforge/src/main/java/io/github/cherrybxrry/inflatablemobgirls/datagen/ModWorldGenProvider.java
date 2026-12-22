@@ -2,6 +2,7 @@ package io.github.cherrybxrry.inflatablemobgirls.datagen;
 
 import io.github.cherrybxrry.inflatablemobgirls.Constants;
 import io.github.cherrybxrry.inflatablemobgirls.datagen.bootstrap.ModWorldGenBootstrapper;
+import io.github.cherrybxrry.inflatablemobgirls.entity.blazegirl.BlazeGirlVariants;
 import io.github.cherrybxrry.inflatablemobgirls.entity.creepergirl.CreeperGirlVariants;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModEntitySpawns;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModEntityTypes;
@@ -37,6 +38,7 @@ public final class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.CONFIGURED_FEATURE, ModWorldGenBootstrapper::bootstrapConfiguredFeatures)
             .add(Registries.PLACED_FEATURE, ModWorldGenBootstrapper::bootstrapPlacedFeatures)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModWorldGenProvider::bootstrapBiomeModifiers)
+            .add(ModRegistries.BLAZE_GIRL_VARIANT, BlazeGirlVariants::bootstrap)
             .add(ModRegistries.CREEPER_GIRL_VARIANT, CreeperGirlVariants::bootstrap);
 
     // Features
@@ -110,6 +112,14 @@ public final class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                                         ModEntitySpawns.GHAST_GIRL_NETHER_WASTES.maxGroupSize()
                                 ),
                                 ModEntitySpawns.GHAST_GIRL_NETHER_WASTES.weight()
+                        ),
+                        new Weighted<>(
+                                new MobSpawnSettings.SpawnerData(
+                                        ModEntityTypes.BLAZE_GIRL.get(),
+                                        ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.minGroupSize(),
+                                        ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.maxGroupSize()
+                                ),
+                                ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.weight()
                         )
                 ))
         ));
@@ -124,6 +134,14 @@ public final class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                                         ModEntitySpawns.GHAST_GIRL_SOUL_SAND_VALLEY.maxGroupSize()
                                 ),
                                 ModEntitySpawns.GHAST_GIRL_SOUL_SAND_VALLEY.weight()
+                        ),
+                        new Weighted<>(
+                                new MobSpawnSettings.SpawnerData(
+                                        ModEntityTypes.BLAZE_GIRL.get(),
+                                        ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.minGroupSize(),
+                                        ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.maxGroupSize()
+                                ),
+                                ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.weight()
                         )
                 ))
         ));

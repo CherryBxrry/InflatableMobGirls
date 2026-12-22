@@ -10,9 +10,15 @@ public final class ModItemTags {
         throw new UnsupportedOperationException("This class is a registry class");
     }
 
+    public static final TagKey<Item> BLAZE_GIRL_FOOD = bind("blaze_girl_food");
+
     public static final TagKey<Item> CREEPER_GIRL_FOOD = bind("creeper_girl_food");
 
     public static final TagKey<Item> GHAST_GIRL_FOOD = bind("ghast_girl_food");
+
+    public static final TagKey<Item> INFLATES_BLAZE_GIRL = bind("inflates_blaze_girl");
+
+    public static final TagKey<Item> TAMES_BLAZE_GIRL = bind("tames_blaze_girl");
 
     public static final TagKey<Item> INFLATES_CREEPER_GIRL = bind("inflates_creeper_girl");
 

@@ -1,6 +1,7 @@
 package io.github.cherrybxrry.inflatablemobgirls.init;
 
 import io.github.cherrybxrry.inflatablemobgirls.Constants;
+import io.github.cherrybxrry.inflatablemobgirls.entity.blazegirl.BlazeGirl;
 import io.github.cherrybxrry.inflatablemobgirls.entity.creepergirl.CreeperGirl;
 import io.github.cherrybxrry.inflatablemobgirls.entity.ghastgirl.GhastGirl;
 import io.github.cherrybxrry.inflatablemobgirls.platform.Services;
@@ -19,12 +20,21 @@ public final class ModEntityTypes {
         Constants.LOG.info(Constants.REGISTRY_MARKER, "Registering Mod Entities");
     }
 
+    public static final RegistryHandle<EntityType<BlazeGirl>> BLAZE_GIRL = Services.REGISTRY.registerEntityType(
+            "blaze_girl",
+            EntityType.Builder.of(BlazeGirl::new, MobCategory.MONSTER)
+                    .sized(BlazeGirl.WIDTH, BlazeGirl.STAND_HEIGHT)
+                    .eyeHeight(BlazeGirl.STAND_HEIGHT - BlazeGirl.EYE_OFFSET)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+    );
+
     public static final RegistryHandle<EntityType<CreeperGirl>> CREEPER_GIRL = Services.REGISTRY.registerEntityType(
             "creeper_girl",
             EntityType.Builder.of(CreeperGirl::new, MobCategory.MONSTER)
                     .sized(CreeperGirl.WIDTH, CreeperGirl.STAND_HEIGHT)
                     .eyeHeight(CreeperGirl.STAND_HEIGHT - CreeperGirl.EYE_OFFSET)
-                    .clientTrackingRange(10)
+                    .clientTrackingRange(8)
     );
 
     public static final RegistryHandle<EntityType<GhastGirl>> GHAST_GIRL = Services.REGISTRY.registerEntityType(

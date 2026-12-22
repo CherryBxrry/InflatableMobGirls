@@ -58,6 +58,7 @@ public class ModModelProvider extends ModelProvider {
         // Items
         itemModels.generateFlatItem(ModItems.BELLOWS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SOUL_CHOCOLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BLAZE_GIRL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CREEPER_GIRL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GHAST_GIRL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
     }

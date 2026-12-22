@@ -39,6 +39,24 @@ public final class FabricWorldGen {
         );
 
         BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.NETHER_WASTES),
+                ModEntityTypes.BLAZE_GIRL.get().getCategory(),
+                ModEntityTypes.BLAZE_GIRL.get(),
+                ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.weight(),
+                ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.minGroupSize(),
+                ModEntitySpawns.BLAZE_GIRL_NETHER_WASTES.maxGroupSize()
+        );
+
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY),
+                ModEntityTypes.BLAZE_GIRL.get().getCategory(),
+                ModEntityTypes.BLAZE_GIRL.get(),
+                ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.weight(),
+                ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.minGroupSize(),
+                ModEntitySpawns.BLAZE_GIRL_SOUL_SAND_VALLEY.maxGroupSize()
+        );
+
+        BiomeModifications.addSpawn(
                 BiomeSelectors.includeByKey(Biomes.BASALT_DELTAS),
                 ModEntityTypes.GHAST_GIRL.get().getCategory(),
                 ModEntityTypes.GHAST_GIRL.get(),

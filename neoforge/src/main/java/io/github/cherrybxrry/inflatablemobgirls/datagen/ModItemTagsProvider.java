@@ -21,13 +21,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NonNull Provider provider) {
         // Mod Tags
+        this.tag(ModItemTags.BLAZE_GIRL_FOOD)
+                .add(ModItems.SOUL_CHOCOLATE.typedKey());
         this.tag(ModItemTags.CREEPER_GIRL_FOOD)
                 .add(ItemIds.BONE_MEAL);
         this.tag(ModItemTags.GHAST_GIRL_FOOD)
                 .add(ModItems.SOUL_CHOCOLATE.typedKey());
+        this.tag(ModItemTags.INFLATES_BLAZE_GIRL)
+                .add(ItemIds.LAVA_BUCKET);
         this.tag(ModItemTags.INFLATES_CREEPER_GIRL);
         this.tag(ModItemTags.INFLATES_GHAST_GIRL)
                 .add(ModItems.BELLOWS.typedKey());
+        this.tag(ModItemTags.TAMES_BLAZE_GIRL)
+                .add(ModItems.SOUL_CHOCOLATE.typedKey());
         this.tag(ModItemTags.TAMES_CREEPER_GIRL)
                 .add(ModBlocks.CREEPSHROOM.itemKey());
         this.tag(ModItemTags.TAMES_GHAST_GIRL)

@@ -14,14 +14,21 @@ public final class ModSounds {
         Constants.LOG.info(Constants.REGISTRY_MARKER, "Registering Mod Sounds");
     }
 
-    public static final RegistryHandle<SoundEvent> CREEPER_GIRL_BABY_BELLY_AMBIENCE =
-            Services.REGISTRY.registerSoundEvent("creeper_girl_baby_belly_ambience");
-    public static final RegistryHandle<SoundEvent> CREEPER_GIRL_BABY_INFLATE =
-            Services.REGISTRY.registerSoundEvent("creeper_girl_baby_inflate");
-    public static final RegistryHandle<SoundEvent> CREEPER_GIRL_BABY_DEFLATE =
-            Services.REGISTRY.registerSoundEvent("creeper_girl_baby_deflate");
-    public static final RegistryHandle<SoundEvent> CREEPER_GIRL_BABY_POPPING =
-            Services.REGISTRY.registerSoundEvent("creeper_girl_baby_popping");
+    // TODO: Add blaze girl sounds
+
+    // Blaze Girl
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_AMBIENT =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.ambient");
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_BELLY_AMBIENT =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.belly.ambient");
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_BURN =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.burn");
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_DEATH =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.death");
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_INFLATE =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.inflate");
+    public static final RegistryHandle<SoundEvent> BLAZE_GIRL_SHOOT =
+            Services.REGISTRY.registerSoundEvent("entity.blaze_girl.shoot");
 
     // Creeper Girl
     public static final RegistryHandle<SoundEvent> CREEPER_GIRL_BELLY_AMBIENT_MINION =
@@ -47,6 +54,14 @@ public final class ModSounds {
             Services.REGISTRY.registerSoundEvent("entity.creeper_girl.pop");
 
     // Ghast Girl
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_AMBIENT =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.ambient");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_BELLY_AMBIENT =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.belly.ambient");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_DEATH =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.death");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_HURT =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.hurt");
     public static final RegistryHandle<SoundEvent> GHAST_GIRL_INFLATE_PUMP1 =
             Services.REGISTRY.registerSoundEvent("entity.ghast_girl.inflate.pump1");
     public static final RegistryHandle<SoundEvent> GHAST_GIRL_INFLATE_PUMP2 =
@@ -59,6 +74,10 @@ public final class ModSounds {
             Services.REGISTRY.registerSoundEvent("entity.ghast_girl.inflate.vent2");
     public static final RegistryHandle<SoundEvent> GHAST_GIRL_INFLATE_VENT3 =
             Services.REGISTRY.registerSoundEvent("entity.ghast_girl.inflate.vent3");
-    public static final RegistryHandle<SoundEvent> GHAST_GIRL_BELLY_AMBIENT =
-            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.belly.ambient");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_SCREAM =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.scream");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_SHOOT =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.shoot");
+    public static final RegistryHandle<SoundEvent> GHAST_GIRL_WARN =
+            Services.REGISTRY.registerSoundEvent("entity.ghast_girl.warn");
 }

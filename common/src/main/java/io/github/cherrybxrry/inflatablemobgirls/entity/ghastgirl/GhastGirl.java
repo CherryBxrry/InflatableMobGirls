@@ -16,6 +16,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
@@ -292,14 +293,14 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
      * Sound when hurt.
      */
     protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource) {
-        return SoundEvents.HAPPY_GHAST_HURT;
+        return ModSounds.GHAST_GIRL_HURT.get();
     }
 
     /**
      * Sound when killed.
      */
     protected SoundEvent getDeathSound() {
-        return SoundEvents.HAPPY_GHAST_DEATH;
+        return ModSounds.GHAST_GIRL_DEATH.get();
     }
 
     /**
@@ -308,7 +309,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.getStage() > 0 ? ModSounds.GHAST_GIRL_BELLY_AMBIENT.get() : null;
+        return this.getStage() > 0 ? ModSounds.GHAST_GIRL_BELLY_AMBIENT.get() : ModSounds.GHAST_GIRL_AMBIENT.get();
     }
 
     @Override
@@ -490,7 +491,16 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
         Vec3 direction = new Vec3(xdd, ydd, zdd);
         if (!this.isSilent()) {
-            level.levelEvent(null, 1016, this.blockPosition(), 0);
+            this.level().playSound(
+                    null,
+                    this.getX(),
+                    this.getY(),
+                    this.getZ(),
+                    ModSounds.GHAST_GIRL_SHOOT.get(),
+                    this.getSoundSource(),
+                    10.0F,
+                    (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F
+            );
         }
 
         LargeFireball entity = new LargeFireball(level, this, direction.normalize(), this.getExplosionPower());
@@ -1131,7 +1141,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             boolean newPathAvailable = false;
 
             this.ticksUntilNextPathRecalculation = Math.max(this.ticksUntilNextPathRecalculation - 1, 0);
-            if (this.ticksUntilNextPathRecalculation <= 0) {
+            if (this.ticksUntilNextPathRecalculation == 0) {
                 this.ticksUntilNextPathRecalculation = 4 + this.ghastGirl.getRandom().nextInt(7);
                 this.calculatePath(target);
                 newPathAvailable = this.path != null;
@@ -1196,7 +1206,16 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
                 Level level = this.ghastGirl.level();
                 ++this.chargeTime;
                 if (this.chargeTime == 10 && !this.ghastGirl.isSilent()) {
-                    level.levelEvent(null, 1015, this.ghastGirl.blockPosition(), 0);
+                    this.ghastGirl.level().playSound(
+                            null,
+                            this.ghastGirl.getX(),
+                            this.ghastGirl.getY(),
+                            this.ghastGirl.getZ(),
+                            ModSounds.GHAST_GIRL_WARN.get(),
+                            this.ghastGirl.getSoundSource(),
+                            10.0F,
+                            (this.ghastGirl.random.nextFloat() - this.ghastGirl.random.nextFloat()) * 0.2F + 1.0F
+                    );
                 }
 
                 if (this.chargeTime == 20) {

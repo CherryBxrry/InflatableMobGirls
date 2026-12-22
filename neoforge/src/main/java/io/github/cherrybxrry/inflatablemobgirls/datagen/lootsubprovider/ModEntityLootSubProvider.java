@@ -65,6 +65,20 @@ public class ModEntityLootSubProvider extends EntityLootSubProvider {
                         ));
 
         // Nether
+        add(ModEntityTypes.BLAZE_GIRL.get(),
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(Items.BLAZE_ROD)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
+                                        .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                        )
+        );
+
         add(ModEntityTypes.GHAST_GIRL.get(),
                 LootTable.lootTable()
                         .withPool(

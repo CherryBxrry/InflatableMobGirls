@@ -1,6 +1,7 @@
 package io.github.cherrybxrry.inflatablemobgirls.init;
 
 import io.github.cherrybxrry.inflatablemobgirls.Constants;
+import io.github.cherrybxrry.inflatablemobgirls.entity.blazegirl.BlazeGirlVariant;
 import io.github.cherrybxrry.inflatablemobgirls.entity.creepergirl.CreeperGirlVariant;
 import io.github.cherrybxrry.inflatablemobgirls.platform.Services;
 import io.github.cherrybxrry.inflatablemobgirls.platform.util.RegistryHandle;
@@ -16,6 +17,8 @@ public final class ModEntityDataSerializers {
         Constants.LOG.info(Constants.REGISTRY_MARKER, "Registering Mod Entity Data Serializers");
     }
 
+    public static final RegistryHandle<EntityDataSerializer<Holder<BlazeGirlVariant>>> BLAZE_GIRL_VARIANT =
+            Services.REGISTRY.registerEntityDataSerializer("blaze_girl_variant", BlazeGirlVariant.STREAM_CODEC);
     public static final RegistryHandle<EntityDataSerializer<Holder<CreeperGirlVariant>>> CREEPER_GIRL_VARIANT =
             Services.REGISTRY.registerEntityDataSerializer("creeper_girl_variant", CreeperGirlVariant.STREAM_CODEC);
 }

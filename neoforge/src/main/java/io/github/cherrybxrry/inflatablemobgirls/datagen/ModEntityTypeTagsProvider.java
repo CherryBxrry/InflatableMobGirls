@@ -20,6 +20,7 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     protected void addTags(HolderLookup.@NonNull Provider provider) {
         // Mod Tags
         tag(ModEntityTypeTags.INFLATABLE_MOB_GIRL)
+                .add(ModEntityTypes.BLAZE_GIRL.typedKey())
                 .add(ModEntityTypes.CREEPER_GIRL.typedKey())
                 .add(ModEntityTypes.GHAST_GIRL.typedKey());
 
@@ -29,8 +30,11 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(EntityTypeTags.DISMOUNTS_UNDERWATER)
                 .add(ModEntityTypes.GHAST_GIRL.typedKey());
         tag(EntityTypeTags.FALL_DAMAGE_IMMUNE)
+                .add(ModEntityTypes.BLAZE_GIRL.typedKey())
                 .add(ModEntityTypes.GHAST_GIRL.typedKey());
         tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS)
                 .add(ModEntityTypes.GHAST_GIRL.typedKey());
+        tag(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)
+                .add(ModEntityTypes.BLAZE_GIRL.typedKey());
     }
 }

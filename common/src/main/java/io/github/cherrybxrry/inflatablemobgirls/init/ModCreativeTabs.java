@@ -36,6 +36,7 @@ public final class ModCreativeTabs {
             "girls_tab",
             () -> new ItemStack(ModItems.CREEPER_GIRL_SPAWN_EGG.get()),
             output -> {
+                output.accept(ModItems.BLAZE_GIRL_SPAWN_EGG.get());
                 output.accept(ModItems.CREEPER_GIRL_SPAWN_EGG.get());
                 output.accept(ModItems.GHAST_GIRL_SPAWN_EGG.get());
             }

@@ -66,6 +66,47 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 ));
 
         // Nether
+        addSubtitled(ModSounds.BLAZE_GIRL_AMBIENT.id(), definition() // TODO: all sound files
+                .with(
+                        sound(Constants.id("mob/blaze_girl/breathe1")),
+                        sound(Constants.id("mob/blaze_girl/breathe2")),
+                        sound(Constants.id("mob/blaze_girl/breathe3")),
+                        sound(Constants.id("mob/blaze_girl/breathe4"))
+                ));
+        addSubtitled(ModSounds.BLAZE_GIRL_BELLY_AMBIENT.id(), definition()
+                .with(
+                        sound(Constants.id("mob/blaze_girl/belly_ambient1")),
+                        sound(Constants.id("mob/blaze_girl/belly_ambient2")),
+                        sound(Constants.id("mob/blaze_girl/belly_ambient3")),
+                        sound(Constants.id("mob/blaze_girl/belly_ambient4"))
+                ));
+        addSubtitled(ModSounds.BLAZE_GIRL_BURN.id(), definition()
+                .with(
+                        sound(Identifier.withDefaultNamespace("fire/fire"))
+                ));
+        addSubtitled(ModSounds.BLAZE_GIRL_DEATH.id(), definition()
+                .with(
+                        sound(Constants.id("mob/blaze_girl/death"))
+                ));
+        addSubtitled(ModSounds.BLAZE_GIRL_INFLATE.id(), definition()
+                .with(
+                        sound(Constants.id("mob/blaze_girl/inflate"))
+                ));
+        addSubtitled(ModSounds.BLAZE_GIRL_SHOOT.id(), definition()
+                .with(
+                        sound(Identifier.withDefaultNamespace("mob/ghast/fireball4"))
+                ));
+
+        addSubtitled(ModSounds.GHAST_GIRL_AMBIENT.id(), definition() // TODO: sound files
+                .with(
+                        sound(Constants.id("mob/ghast_girl/moan1")),
+                        sound(Constants.id("mob/ghast_girl/moan2")),
+                        sound(Constants.id("mob/ghast_girl/moan3")),
+                        sound(Constants.id("mob/ghast_girl/moan4")),
+                        sound(Constants.id("mob/ghast_girl/moan5")),
+                        sound(Constants.id("mob/ghast_girl/moan6")),
+                        sound(Constants.id("mob/ghast_girl/moan7"))
+                ));
         addSubtitled(ModSounds.GHAST_GIRL_BELLY_AMBIENT.id(), definition()
                 .with(
                         sound(Constants.id("mob/ghast_girl/belly_ambient1")),
@@ -74,6 +115,18 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
                         sound(Constants.id("mob/ghast_girl/belly_ambient4")),
                         sound(Constants.id("mob/ghast_girl/belly_ambient5")),
                         sound(Constants.id("mob/ghast_girl/belly_ambient6"))
+                ));
+        addSubtitled(ModSounds.GHAST_GIRL_DEATH.id(), definition() // TODO: sound file
+                .with(
+                        sound(Constants.id("mob/ghast_girl/death"))
+                ));
+        addSubtitled(ModSounds.GHAST_GIRL_HURT.id(), definition() // TODO: sound files
+                .with(
+                        sound(Constants.id("mob/ghast_girl/scream1")),
+                        sound(Constants.id("mob/ghast_girl/scream2")),
+                        sound(Constants.id("mob/ghast_girl/scream3")),
+                        sound(Constants.id("mob/ghast_girl/scream4")),
+                        sound(Constants.id("mob/ghast_girl/scream5"))
                 ));
         addSubtitled(ModSounds.GHAST_GIRL_INFLATE_PUMP1.id(), definition()
                 .with(
@@ -99,6 +152,18 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 .with(
                         sound(Constants.id("mob/ghast_girl/inflate_vent3"))
                 ));
+        add(ModSounds.GHAST_GIRL_SCREAM.id(), definition()
+                .with(
+                        sound(Identifier.withDefaultNamespace("mob/ghast/affectionate_scream"))
+                ));
+        addSubtitled(ModSounds.GHAST_GIRL_SHOOT.id(), definition()
+                .with(
+                        sound(Identifier.withDefaultNamespace("mob/ghast/fireball4"))
+                ));
+        addSubtitled(ModSounds.GHAST_GIRL_WARN.id(), definition()
+                .with(
+                        sound(Identifier.withDefaultNamespace("mob/ghast/charge"))
+                ));
 
         // End
 
@@ -107,7 +172,7 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
     private void addSubtitled(final Identifier soundEvent, final SoundDefinition definition) {
         add(
                 soundEvent,
-                definition.subtitle("sounds." + Constants.MOD_ID + "." + soundEvent.getPath())
+                definition.subtitle("subtitles." + Constants.MOD_ID + "." + soundEvent.getPath())
         );
     }
 }
