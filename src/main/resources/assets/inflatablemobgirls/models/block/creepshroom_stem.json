@@ -1,0 +1,8 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "inflatablemobgirls:block/stem_column",
+	"textures": {
+		"end": "inflatablemobgirls:block/creepshroom_stem_top",
+		"side": "inflatablemobgirls:block/creepshroom_stem_sides"
+	}
+}

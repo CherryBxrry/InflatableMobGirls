@@ -1,0 +1,7 @@
+{
+  "parent": "inflatablemobgirls:block/stem_column_horizontal",
+  "textures": {
+    "end": "inflatablemobgirls:block/creepshroom_stem_top_u_d_l",
+    "side": "inflatablemobgirls:block/creepshroom_stem_sides"
+  }
+}

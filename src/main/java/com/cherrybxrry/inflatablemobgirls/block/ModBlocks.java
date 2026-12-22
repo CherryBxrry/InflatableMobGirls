@@ -70,6 +70,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> CREEPER_GIRL_WALL_HEAD_BLOCK = registerBlockWithoutBlockItem("creeper_girl_wall_head",
             () -> new CreeperGirlWallHeadBlock(BlockBehaviour.Properties.of()
                     .strength(1.0F)
+                    .dropsLike(CREEPER_GIRL_HEAD_BLOCK.get())
                     .pushReaction(PushReaction.DESTROY)
             ));
 

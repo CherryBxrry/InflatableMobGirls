@@ -1,0 +1,118 @@
+{
+  "creeper_girl_inflate": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_inflate",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/inflate"
+    ]
+  },
+  "creeper_girl_deflate": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_deflate",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/deflate"
+    ]
+  },
+  "creeper_girl_popping": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_popping",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/popping"
+    ]
+  },
+  "creeper_girl_popping_charged": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_popping_charged",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/popping_charged"
+    ]
+  },
+  "creeper_girl_belly_ambience1": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_belly_ambience1",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/belly_ambience1_1",
+      "inflatablemobgirls:creepergirl/belly_ambience1_2",
+      "inflatablemobgirls:creepergirl/belly_ambience1_3",
+      "inflatablemobgirls:creepergirl/belly_ambience1_4"
+    ]
+  },
+  "creeper_girl_belly_ambience2": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_belly_ambience2",
+    "sounds": [
+      "inflatablemobgirls:creepergirl/belly_ambience2_1",
+      "inflatablemobgirls:creepergirl/belly_ambience2_2",
+      "inflatablemobgirls:creepergirl/belly_ambience2_3"
+    ]
+  },
+  "creeper_girl_minion_inflate": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_minion_inflate",
+    "sounds": [
+      "inflatablemobgirls:creepergirlminion/inflate"
+    ]
+  },
+  "creeper_girl_minion_deflate": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_minion_deflate",
+    "sounds": [
+      "inflatablemobgirls:creepergirlminion/deflate"
+    ]
+  },
+  "creeper_girl_minion_popping": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_minion_popping",
+    "sounds": [
+      "inflatablemobgirls:creepergirlminion/popping"
+    ]
+  },
+  "creeper_girl_minion_belly_ambience": {
+    "subtitle": "sounds.inflatablemobgirls.creeper_girl_minion_belly_ambience",
+    "sounds": [
+      "inflatablemobgirls:creepergirlminion/belly_ambience1",
+      "inflatablemobgirls:creepergirlminion/belly_ambience2",
+      "inflatablemobgirls:creepergirlminion/belly_ambience3",
+      "inflatablemobgirls:creepergirlminion/belly_ambience4"
+    ]
+  },
+  "ghast_girl_inflate_pump1": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_pump1",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_pump1"
+    ]
+  },
+  "ghast_girl_inflate_pump2": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_pump2",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_pump2"
+    ]
+  },
+  "ghast_girl_inflate_pump3": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_pump3",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_pump3"
+    ]
+  },
+  "ghast_girl_inflate_vent1": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_vent1",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_vent1"
+    ]
+  },
+  "ghast_girl_inflate_vent2": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_vent2",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_vent2"
+    ]
+  },
+  "ghast_girl_inflate_vent3": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_inflate_vent3",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/inflate_vent3"
+    ]
+  },
+  "ghast_girl_belly_ambience": {
+    "subtitle": "sounds.inflatablemobgirls.ghast_girl_belly_ambience",
+    "sounds": [
+      "inflatablemobgirls:ghastgirl/belly_ambience1",
+      "inflatablemobgirls:ghastgirl/belly_ambience2",
+      "inflatablemobgirls:ghastgirl/belly_ambience3",
+      "inflatablemobgirls:ghastgirl/belly_ambience4",
+      "inflatablemobgirls:ghastgirl/belly_ambience5",
+      "inflatablemobgirls:ghastgirl/belly_ambience6"
+
+    ]
+  }
+}
