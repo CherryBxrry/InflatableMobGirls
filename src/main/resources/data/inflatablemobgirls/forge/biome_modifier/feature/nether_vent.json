@@ -1,6 +1,8 @@
 {
   "type": "forge:add_features",
-  "biomes": ["minecraft:nether_wastes"],
+  "biomes": [
+    "minecraft:nether_wastes"
+  ],
   "features": "inflatablemobgirls:nether_vent_placed",
   "step": "underground_decoration"
 }
