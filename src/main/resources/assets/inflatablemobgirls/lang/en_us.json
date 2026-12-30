@@ -3,13 +3,11 @@
   "item.inflatablemobgirls.creeper_girl_head": "Creeper Girl Head",
   "item.inflatablemobgirls.creepspore": "Creeper Spore",
   "item.inflatablemobgirls.soul_chocolate": "Soul Chocolate",
-
   "item.inflatablemobgirls.blaze_girl_spawn_egg": "Blaze Girl Spawn Egg",
   "item.inflatablemobgirls.creeper_girl_spawn_egg": "Creeper Girl Spawn Egg",
   "item.inflatablemobgirls.creeper_girl_minion_spawn_egg": "Creeper Girl Minion Spawn Egg",
   "item.inflatablemobgirls.ender_girl_spawn_egg": "Enderwoman Spawn Egg",
   "item.inflatablemobgirls.ghast_girl_spawn_egg": "Ghast Girl Spawn Egg",
-
   "block.inflatablemobgirls.creeper_girl_head": "Creeper Girl Head",
   "block.inflatablemobgirls.creeper_girl_wall_head": "Creeper Girl Head",
   "block.inflatablemobgirls.creepspore_plant": "Creeper Spore Plant",
@@ -18,16 +16,13 @@
   "block.inflatablemobgirls.creepshroom_stem_block": "Creepshroom Stem Block",
   "block.inflatablemobgirls.nether_vent": "Nether Vent",
   "block.inflatablemobgirls.potted_creepshroom": "Potted Creepshroom",
-
   "entity.inflatablemobgirls.blaze_girl": "Blaze Girl",
   "entity.inflatablemobgirls.creeper_girl": "Creeper Girl",
   "entity.inflatablemobgirls.creeper_girl_minion": "Creeper Girl Minion",
   "entity.inflatablemobgirls.ender_girl": "Enderwoman",
   "entity.inflatablemobgirls.ghast_girl": "Ghast Girl",
-
   "creativemodetab.inflatablemobgirls_mobs_tab": "Inflatable Mob Girls",
   "creativemodetab.inflatablemobgirls_items_tab": "Inflatable Mob Girls Items",
-
   "sounds.inflatablemobgirls.creeper_girl_inflate": "Creeper Girl Inflates",
   "sounds.inflatablemobgirls.creeper_girl_deflate": "Creeper Girl Deflates",
   "sounds.inflatablemobgirls.creeper_girl_popping": "Creeper Girl is Popping",
@@ -45,7 +40,6 @@
   "sounds.inflatablemobgirls.ghast_girl_inflate_vent2": "Ghast Girl's Belly Gently Swells Larger",
   "sounds.inflatablemobgirls.ghast_girl_inflate_vent3": "Ghast Girl's Belly Gently Swells To Max Capacity",
   "sounds.inflatablemobgirls.ghast_girl_belly_ambience": "Ghast Girl's belly gurgles quietly",
-
   "key.category.inflatablemobgirls.inflatablemobgirls": "Inflatable Mob Girls",
   "key.inflatablemobgirls.ascend": "Ascend Mount",
   "key.inflatablemobgirls.descend": "Descend Mount"
