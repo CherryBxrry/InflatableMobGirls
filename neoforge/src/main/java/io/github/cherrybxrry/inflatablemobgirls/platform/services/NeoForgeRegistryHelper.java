@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -47,6 +48,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, Constants.MOD_ID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(BuiltInRegistries.FEATURE, Constants.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID);
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, Constants.MOD_ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, Constants.MOD_ID);
 
@@ -59,6 +61,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         ENTITIES.register(eventBus);
         CREATIVE_MODE_TABS.register(eventBus);
         CONSUME_EFFECTS.register(eventBus);
+        MOB_EFFECTS.register(eventBus);
         PARTICLE_TYPES.register(eventBus);
         FEATURES.register(eventBus);
         SOUNDS.register(eventBus);
@@ -328,6 +331,30 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
             @Override
             public F get() {
                 return deferredFeature.get();
+            }
+        };
+    }
+
+    @Override
+    public <T extends MobEffect> RegistryHandle<T> registerMobEffect(String name, T mobEffect) {
+        ResourceKey<MobEffect> key = IRegistryHelper.mobEffectKey(name);
+        Identifier id = Constants.id(name);
+        DeferredHolder<MobEffect, T> deferredMobEffect = MOB_EFFECTS.register(name, () -> mobEffect);
+
+        return new RegistryHandle<>() {
+            @Override
+            public Identifier id() {
+                return id;
+            }
+
+            @Override
+            public ResourceKey<MobEffect> key() {
+                return key;
+            }
+
+            @Override
+            public T get() {
+                return deferredMobEffect.get();
             }
         };
     }

@@ -1,4 +1,4 @@
-package io.github.cherrybxrry.inflatablemobgirls.consume_effect;
+package io.github.cherrybxrry.inflatablemobgirls.item.consume_effects;
 
 import com.mojang.serialization.MapCodec;
 import io.github.cherrybxrry.inflatablemobgirls.entity.InflatableMobGirl;
@@ -27,9 +27,7 @@ public record InflateConsumeEffect() implements ConsumeEffect {
     @Override
     public boolean apply(@NonNull Level level, @NonNull ItemStack itemStack, @NonNull LivingEntity livingEntity) {
         if (!level.isClientSide() && livingEntity instanceof InflatableMobGirl girl) {
-            girl.setStage(girl.getStage() + 1);
-
-            return true;
+            return girl.inflate();
         }
 
         return false;

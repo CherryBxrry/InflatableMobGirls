@@ -19,6 +19,7 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -318,6 +319,35 @@ public class FabricRegistryHelper implements IRegistryHelper {
 
             @Override
             public F get() {
+                return registered;
+            }
+        };
+    }
+
+    @Override
+    public <T extends MobEffect> RegistryHandle<T> registerMobEffect(String name, T mobEffect) {
+        ResourceKey<MobEffect> key = IRegistryHelper.mobEffectKey(name);
+        Identifier id = key.identifier();
+
+        T registered = Registry.register(
+                BuiltInRegistries.MOB_EFFECT,
+                id,
+                mobEffect
+        );
+
+        return new RegistryHandle<>() {
+            @Override
+            public Identifier id() {
+                return id;
+            }
+
+            @Override
+            public ResourceKey<MobEffect> key() {
+                return key;
+            }
+
+            @Override
+            public T get() {
                 return registered;
             }
         };

@@ -19,6 +19,7 @@ public final class InflatableMobGirls {
         ModBlockEntityTypes.load();
         ModDataComponents.load();
         ModConsumeEffectTypes.load();
+        ModMobEffects.load();
         ModItems.load();
         ModEntityAttributes.load();
         ModEntityDataSerializers.load();

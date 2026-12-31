@@ -39,6 +39,9 @@ public class ModEnglishLangProvider extends LanguageProvider {
         add(ModCreativeTabs.ITEM_TAB.get().getDisplayName(), "Inflatable Mob Girls Items");
         add(ModCreativeTabs.GIRLS_TAB.get().getDisplayName(), "Inflatable Mob Girls");
 
+        // Effects
+        addEffect(ModMobEffects.INFLATION, "Inflation");
+
         // Entities
         add(ModEntityTypes.BLAZE_GIRL.get(), "Blaze Girl");
         add(ModEntityTypes.CREEPER_GIRL.get(), "Creeper Girl");

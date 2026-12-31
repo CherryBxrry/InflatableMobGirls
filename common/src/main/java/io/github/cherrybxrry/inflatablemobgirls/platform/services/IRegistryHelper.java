@@ -13,6 +13,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -72,6 +73,8 @@ public interface IRegistryHelper {
 
     <C extends FeatureConfiguration, F extends Feature<C>> RegistryHandle<F> registerFeature(String name, F feature);
 
+    <T extends MobEffect> RegistryHandle<T> registerMobEffect(String name, T mobEffect);
+
     RegistryHandle<SimpleParticleType> registerParticle(String name, boolean overrideLimiter);
 
     RegistryHandle<SoundEvent> registerSoundEvent(String name);
@@ -106,6 +109,10 @@ public interface IRegistryHelper {
 
     static ResourceKey<Feature<?>> featureKey(String name) {
         return ResourceKey.create(Registries.FEATURE, Constants.id(name));
+    }
+
+    static ResourceKey<MobEffect> mobEffectKey(String name) {
+        return ResourceKey.create(Registries.MOB_EFFECT, Constants.id(name));
     }
 
     static ResourceKey<ParticleType<?>> particleTypeKey(String name) {
