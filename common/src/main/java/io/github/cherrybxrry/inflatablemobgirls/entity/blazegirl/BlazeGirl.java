@@ -549,7 +549,7 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         return this.isCharged();
     }
 
-    private boolean inflate() {
+    public boolean inflate() {
         if (!this.onGround()) return false;
 
         int stage = this.getStage() + 1;

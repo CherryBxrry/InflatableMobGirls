@@ -34,6 +34,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.feline.Ocelot;
 import net.minecraft.world.entity.player.Player;
@@ -54,10 +55,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class CreeperGirl extends InflatableMobGirl {
     // ==============================
@@ -235,7 +233,7 @@ public class CreeperGirl extends InflatableMobGirl {
         this.goalSelector.addGoal(3, new MeleeAttackAnimatedGoal(this, 1.2D, true));
         this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.2D, this::isFood, false));
-        this.goalSelector.addGoal(6, new FollowParentGoal(this, 1.1D));
+        this.goalSelector.addGoal(6, new CreeperGirlMinionFollowParentGoal(this, 1.1D));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0F));
         this.goalSelector.addGoal(8, new CreeperGirlLookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(9, new CreeperGirlRandomLookAroundGoal(this));
@@ -598,6 +596,17 @@ public class CreeperGirl extends InflatableMobGirl {
         super.aiStep();
     }
 
+    @Override
+    public boolean inflate() {
+        if (this.isMaxStage()) return false;
+
+        this.setStage(this.getStage() + 1);
+        this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_POP_MINION.get() : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_CHARGED_POP.get() : ModSounds.CREEPER_GIRL_POP.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));
+        this.inflateForLength(this.isBaby() ? (this.isMaxStage() ? 46 : 16) : this.isMaxStage() ? (this.isCharged() ? 52 : 46) : 36);
+
+        return true;
+    }
+
     /**
      * Called every tick. Handles inflating, deflating, and regenerating.
      */
@@ -622,9 +631,7 @@ public class CreeperGirl extends InflatableMobGirl {
 
                 if (!this.isRegenerating()) {
                     if (health <= inflateThreshold) {
-                        this.setStage(stage + 1);
-                        this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_POP_MINION.get() : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_CHARGED_POP.get() : ModSounds.CREEPER_GIRL_POP.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));
-                        this.inflateForLength(this.isBaby() ? (this.isMaxStage() ? 46 : 16) : this.isMaxStage() ? (this.isCharged() ? 52 : 46) : 36);
+                        this.inflate();
                     } else if (health > deflateThreshold) {
                         this.setStage(stage - 1);
                         this.playSound(this.isBaby() ? ModSounds.CREEPER_GIRL_DEFLATE_MINION.get() : ModSounds.CREEPER_GIRL_DEFLATE.get());
@@ -909,6 +916,22 @@ public class CreeperGirl extends InflatableMobGirl {
 
         public boolean canUse() {
             return super.canUse() && !(this.creeperGirl.getStage() == 3);
+        }
+    }
+
+    static class CreeperGirlMinionFollowParentGoal extends FollowParentGoal {
+        private final CreeperGirl creeperGirl;
+
+        public CreeperGirlMinionFollowParentGoal(CreeperGirl creeperGirl, double speedModifier) {
+            super(creeperGirl, speedModifier);
+
+            this.creeperGirl = creeperGirl;
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return super.canUse() && !(this.creeperGirl.isOrderedToSit() || this.creeperGirl.isTame() || this.creeperGirl.isMaxStage());
         }
     }
 }

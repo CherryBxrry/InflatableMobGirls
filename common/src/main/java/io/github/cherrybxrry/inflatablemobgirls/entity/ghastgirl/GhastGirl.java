@@ -528,18 +528,25 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     }
 
     @Override
+    public boolean inflate() {
+        if (this.isFlying()) return false;
+
+        int stage = this.getStage() + 1;
+        this.setStage(stage);
+        this.playSound(INFLATION_SOUNDS[stage - 1]);
+        this.inflateForLength(!this.isMaxStage() ? 45 : 53);
+        this.setFuelLevel(FUEL_PER_STAGE * stage);
+
+        return true;
+    }
+
+    @Override
     public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
         if (this.isInflating() || this.getPassengers().contains(player)) return InteractionResult.PASS;
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {
-            if (this.isInflateItem(itemStack) && !this.isMaxStage() && !this.isFlying()) {
-                int stage = this.getStage() + 1;
-                this.setStage(stage);
-                this.playSound(INFLATION_SOUNDS[stage - 1]);
-                this.inflateForLength(!this.isMaxStage() ? 45 : 53);
-                this.setFuelLevel(FUEL_PER_STAGE * stage);
-
+            if (this.isInflateItem(itemStack) && !this.isMaxStage() && !this.inflate()) {
                 return InteractionResult.SUCCESS;
             }
 

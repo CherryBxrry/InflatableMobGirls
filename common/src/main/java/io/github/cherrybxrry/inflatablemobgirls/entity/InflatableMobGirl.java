@@ -206,6 +206,8 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         return this.level().getGameTime() - Math.abs(this.entityData.get(DATA_LAST_INFLATE_TICK));
     }
 
+    public abstract boolean inflate();
+
     public void inflateForLength(long inflateLength) {
         this.setInflateLength(inflateLength);
 
