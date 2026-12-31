@@ -13,7 +13,7 @@ import org.jspecify.annotations.NonNull;
 public class BlazeGirlRenderer extends MobRenderer<BlazeGirl, BlazeGirlRenderState, BlazeGirlModel> {
     public BlazeGirlRenderer(EntityRendererProvider.Context context) {
         super(context, new BlazeGirlModel(context.bakeLayer(ModModelLayers.BLAZE_GIRL)), BlazeGirl.WIDTH);
-        this.addLayer(new BlazeGirlHeldItemLayer<>(this));
+        this.addLayer(new BlazeGirlHeldItemLayer(this));
     }
 
     @Override

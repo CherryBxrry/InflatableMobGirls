@@ -9,6 +9,11 @@ public abstract class HoldingInflatableMobGirlRenderState extends InflatableMobG
     public final ItemStackRenderState heldItem = new ItemStackRenderState();
 
     public static void extractHoldingInflatableMobGirlRenderState(LivingEntity entity, HoldingInflatableMobGirlRenderState state, ItemModelResolver itemModelResolver) {
-        itemModelResolver.updateForLiving(state.heldItem, entity.getMainHandItem(), ItemDisplayContext.GROUND, entity);
+        itemModelResolver.updateForLiving(
+                state.heldItem,
+                entity.getMainHandItem(),
+                ItemDisplayContext.GROUND,
+                entity
+        );
     }
 }
