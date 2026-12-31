@@ -171,7 +171,8 @@ public class ModAdvancementProvider extends AdvancementProvider {
                             AdvancementType.CHALLENGE,
                             true,
                             true,
-                            false)
+                            false
+                    )
                     .rewards(AdvancementRewards.Builder.experience(50))
                     .addCriterion(
                             "killed_ghast_girl",
