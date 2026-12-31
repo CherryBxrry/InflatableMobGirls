@@ -32,7 +32,7 @@ public class GhastGirlRenderer extends MobRenderer<GhastGirl, GhastGirlRenderSta
 
     @Override
     protected float getShadowRadius(@NonNull GhastGirlRenderState state) {
-        return (state.stage < 3 ? GhastGirl.WIDTH : GhastGirl.BLIMP_WIDTH) * 0.75F;
+        return (state.stage < 3 || state.isInflating ? GhastGirl.WIDTH : GhastGirl.BLIMP_WIDTH) * 0.75F;
     }
 
     @Override

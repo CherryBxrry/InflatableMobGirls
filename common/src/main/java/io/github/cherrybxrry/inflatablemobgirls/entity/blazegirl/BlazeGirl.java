@@ -420,7 +420,7 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
                 this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             }
 
-            if (this.isInflateItem(heldItem) && !this.isInflating() && !this.isMaxStage()) {
+            if (this.isInflateItem(heldItem)) {
                 this.inflate();
             }
 
@@ -550,7 +550,7 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
     }
 
     public boolean inflate() {
-        if (!this.onGround()) return false;
+        if (!(super.inflate() || this.isFlying())) return false;
 
         int stage = this.getStage() + 1;
         this.setStage(stage);
@@ -566,7 +566,7 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {
-            if (this.isInflateItem(itemStack) && !this.isMaxStage() && this.inflate()) {
+            if (this.isInflateItem(itemStack) && this.inflate()) {
                 if (!this.level().isClientSide()) {
                     this.setItemInHand(InteractionHand.MAIN_HAND, itemStack.split(1));
 

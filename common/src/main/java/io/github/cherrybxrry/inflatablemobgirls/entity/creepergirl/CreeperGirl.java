@@ -598,7 +598,7 @@ public class CreeperGirl extends InflatableMobGirl {
 
     @Override
     public boolean inflate() {
-        if (this.isMaxStage()) return false;
+        if (!super.inflate()) return false;
 
         this.setStage(this.getStage() + 1);
         this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_POP_MINION.get() : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_CHARGED_POP.get() : ModSounds.CREEPER_GIRL_POP.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));

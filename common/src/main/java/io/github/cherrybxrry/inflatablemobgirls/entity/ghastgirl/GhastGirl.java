@@ -529,7 +529,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
     @Override
     public boolean inflate() {
-        if (this.isFlying()) return false;
+        if (!super.inflate() || this.isFlying()) return false;
 
         int stage = this.getStage() + 1;
         this.setStage(stage);
@@ -546,7 +546,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {
-            if (this.isInflateItem(itemStack) && !this.isMaxStage() && !this.inflate()) {
+            if (this.isInflateItem(itemStack) && !this.inflate()) {
                 return InteractionResult.SUCCESS;
             }
 
@@ -1154,9 +1154,9 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
                 newPathAvailable = this.path != null;
 
                 double targetDistanceSqr = this.ghastGirl.distanceToSqr(target);
-                if (targetDistanceSqr > (double)1024.0F) {
+                if (targetDistanceSqr > (double) 1024.0F) {
                     this.ticksUntilNextPathRecalculation += 10;
-                } else if (targetDistanceSqr > (double)256.0F) {
+                } else if (targetDistanceSqr > (double) 256.0F) {
                     this.ticksUntilNextPathRecalculation += 5;
                 }
 
