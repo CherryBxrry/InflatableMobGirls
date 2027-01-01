@@ -6,6 +6,8 @@ import io.github.cherrybxrry.inflatablemobgirls.entity.PlayerRideableMeleeAttack
 import io.github.cherrybxrry.inflatablemobgirls.entity.PlayerRideableRangedAttacking;
 import io.github.cherrybxrry.inflatablemobgirls.entity.ai.goal.LandWhenOrderedToGoal;
 import io.github.cherrybxrry.inflatablemobgirls.entity.ai.goal.MeleeAttackAnimatedGoal;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionCause;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionDirection;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModBlocks;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModItemTags;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModSounds;
@@ -16,7 +18,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
@@ -365,6 +366,33 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         return sittingDimension;
     }
 
+    private AnimationState getInflationAnimation(int stage) {
+        return switch (stage) {
+            case 1 -> this.inflate1Animation;
+            case 2 -> this.inflate2Animation;
+            case 3 -> this.inflate3Animation;
+            default -> null;
+        };
+    }
+
+    private AnimationState getGeyserInflationAnimation(int stage) {
+        return switch (stage) {
+            case 1 -> this.ventInflate1Animation;
+            case 2 -> this.ventInflate2Animation;
+            case 3 -> this.ventInflate3Animation;
+            default -> null;
+        };
+    }
+
+    private AnimationState getSittingInflationAnimation(int stage) {
+        return switch (stage) {
+            case 1 -> this.sitInflate1Animation;
+            case 2 -> this.sitInflate2Animation;
+            case 3 -> this.sitInflate3Animation;
+            default -> null;
+        };
+    }
+
     @Override
     protected void setupAnimationStates() {
         super.setupAnimationStates();
@@ -380,12 +408,20 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             this.stopAllFromExcept(this.idleAnimations);
             this.stopAllFromExcept(this.sittingAnimations);
 
-            int inflateIndex = Mth.clamp(stage + (onGeyser ? 5 : sitting ? 2 : -1), 0, this.inflateAnimations.size() - 1);
+            AnimationState inflateAnimation;
 
-            AnimationState inflateAnimation = this.inflateAnimations.get(inflateIndex);
+            if (sitting) {
+                inflateAnimation = getSittingInflationAnimation(stage);
+            } else if (onGeyser) {
+                inflateAnimation = getGeyserInflationAnimation(stage);
+            } else {
+                inflateAnimation = getInflationAnimation(stage);
+            }
 
             this.stopAllFromExcept(this.inflateAnimations, inflateAnimation);
-            inflateAnimation.startIfStopped(this.tickCount);
+            if (inflateAnimation != null) {
+                this.startTransitionAnimation(inflateAnimation);
+            }
         } else if (sitting) {
             this.stopAllFromExcept(this.inflateAnimations);
             this.stopAllFromExcept(this.idleAnimations);
@@ -509,7 +545,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
         int fuelLevel = this.getFuelLevel() - 1;
         this.setFuelLevel(fuelLevel);
-        this.setStage((int) Math.ceil((double) fuelLevel / FUEL_PER_STAGE));
+        this.setStageImmediately((int) Math.ceil((double) fuelLevel / FUEL_PER_STAGE));
     }
 
     @Override
@@ -528,16 +564,64 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
     }
 
     @Override
-    public boolean inflate() {
-        if (!super.inflate() || this.isFlying()) return false;
+    protected boolean canChangeStage(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        return direction != StageTransitionDirection.INFLATING || !this.isFlying();
+    }
 
-        int stage = this.getStage() + 1;
-        this.setStage(stage);
-        this.playSound(INFLATION_SOUNDS[stage - 1]);
-        this.inflateForLength(!this.isMaxStage() ? 45 : 53);
-        this.setFuelLevel(FUEL_PER_STAGE * stage);
+    @Override
+    protected int getTransitionDuration(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        if (direction == StageTransitionDirection.DEFLATING) {
+            return 0;
+        }
 
-        return true;
+        return newStage == this.getMaxStage() ? 53 : 45;
+    }
+
+    @Override
+    protected void onStageChanged(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        if (direction == StageTransitionDirection.INFLATING) {
+            this.setFuelLevel(FUEL_PER_STAGE * newStage);
+        } else if (direction == StageTransitionDirection.DEFLATING) {
+            this.setFuelLevel(
+                    Math.min(
+                            this.getFuelLevel(),
+                            FUEL_PER_STAGE * newStage
+                    )
+            );
+        }
+    }
+
+    @Override
+    protected void onStageTransitionStarted(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        if (direction != StageTransitionDirection.INFLATING) {
+            return;
+        }
+
+        int soundIndex = cause == StageTransitionCause.GEYSER
+                ? newStage + 2
+                : newStage - 1;
+
+        this.playSound(INFLATION_SOUNDS[soundIndex]);
     }
 
     @Override
@@ -546,7 +630,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {
-            if (this.isInflateItem(itemStack) && !this.inflate()) {
+            if (this.isInflateItem(itemStack) && this.tryInflate(StageTransitionCause.ITEM)) {
                 return InteractionResult.SUCCESS;
             }
 
@@ -947,11 +1031,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
             } else if (this.isReachedTarget() && !this.ghastGirl.isInflating()) {
                 this.ghastGirl.setOnGeyser(this.isReachedTarget());
 
-                int stage = this.ghastGirl.getStage() + 1;
-                this.ghastGirl.setStage(stage);
-                this.ghastGirl.playSound(INFLATION_SOUNDS[stage + 2]);
-                this.ghastGirl.inflateForLength(!this.ghastGirl.isMaxStage() ? 45 : 53);
-                this.ghastGirl.setFuelLevel(FUEL_PER_STAGE * stage);
+                this.ghastGirl.tryInflate(StageTransitionCause.GEYSER);
             }
 
             super.tick();
@@ -1012,7 +1092,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
         }
     }
 
-    private static class GhastGirlInflateGoal extends InflateGoal {
+    private static class GhastGirlInflateGoal extends StageTransitionGoal {
         GhastGirl ghastGirl;
 
         public GhastGirlInflateGoal(GhastGirl ghastGirl) {

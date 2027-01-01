@@ -1,6 +1,7 @@
 package io.github.cherrybxrry.inflatablemobgirls.effect;
 
 import io.github.cherrybxrry.inflatablemobgirls.entity.InflatableMobGirl;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionCause;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -19,8 +20,18 @@ public class InflationEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(@NonNull ServerLevel serverLevel, @NonNull LivingEntity mob, int amplification) {
-        if (mob instanceof InflatableMobGirl mobGirl && mobGirl.getStage() < amplification) {
-            mobGirl.inflate();
+        if (mob instanceof InflatableMobGirl mobGirl) {
+            int targetStage = Math.min(
+                    amplification + 1,
+                    mobGirl.getMaxStage()
+            );
+
+            if (mobGirl.getStage() < targetStage) {
+                mobGirl.tryMoveTowardStage(
+                        targetStage,
+                        StageTransitionCause.MOB_EFFECT
+                );
+            }
         }
 
         return true;

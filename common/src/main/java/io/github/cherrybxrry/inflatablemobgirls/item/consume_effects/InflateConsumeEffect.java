@@ -2,6 +2,7 @@ package io.github.cherrybxrry.inflatablemobgirls.item.consume_effects;
 
 import com.mojang.serialization.MapCodec;
 import io.github.cherrybxrry.inflatablemobgirls.entity.InflatableMobGirl;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionCause;
 import io.github.cherrybxrry.inflatablemobgirls.init.ModConsumeEffectTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -27,7 +28,9 @@ public record InflateConsumeEffect() implements ConsumeEffect {
     @Override
     public boolean apply(@NonNull Level level, @NonNull ItemStack itemStack, @NonNull LivingEntity livingEntity) {
         if (!level.isClientSide() && livingEntity instanceof InflatableMobGirl girl) {
-            return girl.inflate();
+            return girl.tryInflate(
+                    StageTransitionCause.ITEM
+            );
         }
 
         return false;

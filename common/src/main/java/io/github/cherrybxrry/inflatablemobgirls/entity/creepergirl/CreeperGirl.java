@@ -3,6 +3,8 @@ package io.github.cherrybxrry.inflatablemobgirls.entity.creepergirl;
 import io.github.cherrybxrry.inflatablemobgirls.Constants;
 import io.github.cherrybxrry.inflatablemobgirls.entity.InflatableMobGirl;
 import io.github.cherrybxrry.inflatablemobgirls.entity.ai.goal.MeleeAttackAnimatedGoal;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionCause;
+import io.github.cherrybxrry.inflatablemobgirls.entity.transition.StageTransitionDirection;
 import io.github.cherrybxrry.inflatablemobgirls.init.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -34,7 +36,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.feline.Ocelot;
 import net.minecraft.world.entity.player.Player;
@@ -68,6 +69,8 @@ public class CreeperGirl extends InflatableMobGirl {
     private static final String TAG_EXPLOSION_RADIUS = "ExplosionRadius";
     private static final String TAG_CHARGED = "Charged";
     private static final String TAG_REGENERATING = "Regenerating";
+    private static final String TAG_LAST_OBSERVED_HEALTH = "LastObservedHealth";
+    private static final String TAG_HEALTH_STAGE_CHECK_PENDING = "HealthStageCheckPending";
 
     // ==============================
     // Constants and configuration
@@ -117,10 +120,11 @@ public class CreeperGirl extends InflatableMobGirl {
 
     // ==============================
     // Instance fields
-    // Instance fields
     // ==============================
     private int explosionRadius = DEFAULT_EXPLOSION_RADIUS;
     private boolean droppedSkulls;
+    private float lastObservedHealth = Float.NaN;
+    private boolean healthStageCheckPending = true;
 
     // Animations
     public final AnimationState idle0Animation = new AnimationState();
@@ -227,7 +231,7 @@ public class CreeperGirl extends InflatableMobGirl {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new CreeperGirlPanicGoal(1.5D, DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
-        this.goalSelector.addGoal(1, new InflateGoal(this));
+        this.goalSelector.addGoal(1, new StageTransitionGoal(this));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Ocelot.class, 6.0F, 1.0D, 1.2D));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Cat.class, 6.0F, 1.0D, 1.2D));
         this.goalSelector.addGoal(3, new MeleeAttackAnimatedGoal(this, 1.2D, true));
@@ -273,6 +277,8 @@ public class CreeperGirl extends InflatableMobGirl {
         output.putBoolean(TAG_CHARGED, this.isCharged());
         output.putByte(TAG_EXPLOSION_RADIUS, (byte) this.explosionRadius);
         output.putBoolean(TAG_REGENERATING, this.isRegenerating());
+        output.putFloat(TAG_LAST_OBSERVED_HEALTH, this.lastObservedHealth);
+        output.putBoolean(TAG_HEALTH_STAGE_CHECK_PENDING, this.healthStageCheckPending);
         VariantUtils.writeVariant(output, this.getVariant());
     }
 
@@ -285,6 +291,8 @@ public class CreeperGirl extends InflatableMobGirl {
         this.setCharged(input.getBooleanOr(TAG_CHARGED, this.isCharged()));
         this.explosionRadius = input.getByteOr(TAG_EXPLOSION_RADIUS, this.isBaby() ? DEFAULT_EXPLOSION_RADIUS_MINION : DEFAULT_EXPLOSION_RADIUS);
         this.setRegenerating(input.getBooleanOr(TAG_REGENERATING, this.isRegenerating()));
+        this.lastObservedHealth = input.getFloatOr(TAG_LAST_OBSERVED_HEALTH, this.getHealth());
+        this.healthStageCheckPending = input.getBooleanOr(TAG_HEALTH_STAGE_CHECK_PENDING, false);
 
         VariantUtils.readVariant(input, ModRegistries.CREEPER_GIRL_VARIANT).ifPresent(this::setVariant);
     }
@@ -554,11 +562,12 @@ public class CreeperGirl extends InflatableMobGirl {
     // ==============================
 
     public boolean shouldExplode() {
-        return this.getInflateTime() + 1L > this.getInflateLength() && this.getStage() == 3 && !this.isRegenerating();
+        return this.getTransitionTime() + 1L > this.getTransitionLength() && this.getStage() == 3
+                && !this.isRegenerating() && this.getTransitionDirection() == StageTransitionDirection.INFLATING;
     }
 
     public boolean shouldStopRegenerating() {
-        return this.getInflateTime() + 1L > this.getInflateLength() && this.getStage() == 0 && this.isRegenerating();
+        return this.getTransitionTime() + 1L > this.getTransitionLength() && this.getStage() == 0 && this.isRegenerating();
     }
 
     public void setCharged(boolean charged) {
@@ -597,14 +606,121 @@ public class CreeperGirl extends InflatableMobGirl {
     }
 
     @Override
-    public boolean inflate() {
-        if (!super.inflate()) return false;
+    protected int getTransitionDuration(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        if (cause == StageTransitionCause.REGENERATION) {
+            return previousStage == 3 ? 30 : 25;
+        }
 
-        this.setStage(this.getStage() + 1);
-        this.playSound(this.isBaby() ? (this.isMaxStage() ? ModSounds.CREEPER_GIRL_POP_MINION.get() : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()) : (this.isMaxStage() ? (this.isCharged() ? ModSounds.CREEPER_GIRL_CHARGED_POP.get() : ModSounds.CREEPER_GIRL_POP.get()) : ModSounds.CREEPER_GIRL_INFLATE.get()));
-        this.inflateForLength(this.isBaby() ? (this.isMaxStage() ? 46 : 16) : this.isMaxStage() ? (this.isCharged() ? 52 : 46) : 36);
+        if (direction == StageTransitionDirection.DEFLATING) {
+            return 0;
+        }
 
-        return true;
+        if (this.isBaby()) {
+            return newStage == this.getMaxStage() ? 46 : 16;
+        }
+
+        if (newStage == this.getMaxStage()) {
+            return this.isCharged() ? 52 : 46;
+        }
+
+        return 36;
+    }
+
+    private void playInflationSound(int stage) {
+        if (this.isBaby()) {
+            this.playSound(
+                    stage == this.getMaxStage()
+                            ? ModSounds.CREEPER_GIRL_POP_MINION.get()
+                            : ModSounds.CREEPER_GIRL_INFLATE_MINION.get()
+            );
+            return;
+        }
+
+        if (stage == this.getMaxStage()) {
+            this.playSound(
+                    this.isCharged()
+                            ? ModSounds.CREEPER_GIRL_CHARGED_POP.get()
+                            : ModSounds.CREEPER_GIRL_POP.get()
+            );
+            return;
+        }
+
+        this.playSound(ModSounds.CREEPER_GIRL_INFLATE.get());
+    }
+
+    private void playDeflationSound() {
+        this.playSound(
+                this.isBaby()
+                        ? ModSounds.CREEPER_GIRL_DEFLATE_MINION.get()
+                        : ModSounds.CREEPER_GIRL_DEFLATE.get()
+        );
+    }
+
+    @Override
+    protected void onStageTransitionStarted(
+            int previousStage,
+            int newStage,
+            StageTransitionDirection direction,
+            StageTransitionCause cause
+    ) {
+        if (cause == StageTransitionCause.REGENERATION) {
+            return;
+        }
+
+        if (direction == StageTransitionDirection.INFLATING) {
+            this.playInflationSound(newStage);
+        } else {
+            this.playDeflationSound();
+        }
+    }
+
+    private void updateHealthDrivenStage() {
+        float health = this.getHealth();
+
+        if (Float.isNaN(this.lastObservedHealth)
+                || Float.compare(health, this.lastObservedHealth) != 0) {
+            this.healthStageCheckPending = true;
+        }
+
+        if (!this.healthStageCheckPending || this.isTransitioning()) {
+            return;
+        }
+
+        if (this.isRegenerating() && this.shouldStopRegenerating()) {
+            this.setRegenerating(false);
+        }
+
+        double max = this.getMaxHealth();
+        int stage = this.getStage();
+
+        double inflateThreshold = max * Math.max(0.25, 0.75 - (0.25 * stage));
+        double deflateThreshold = max * Math.min(1, 1 - (0.25 * stage));
+
+        if (health <= inflateThreshold && !this.isRegenerating()) {
+            if (this.tryInflate(StageTransitionCause.HEALTH)) {
+                return;
+            }
+        }
+
+        if (health > deflateThreshold && stage > 0) {
+            StageTransitionCause cause = this.isRegenerating()
+                    ? StageTransitionCause.REGENERATION
+                    : StageTransitionCause.HEALTH;
+
+            if (this.tryDeflate(cause)) {
+                return;
+            }
+        }
+
+        // The current health has been evaluated, and no more
+        // transitions are required for this health value.
+        this.lastObservedHealth = health;
+        this.healthStageCheckPending = false;
     }
 
     /**
@@ -618,36 +734,38 @@ public class CreeperGirl extends InflatableMobGirl {
                 this.jumping = false;
                 this.navigation.stop();
                 this.setTarget(null);
+
                 this.setRegenerating(true);
                 this.explodeCreeperGirl();
             }
 
-            if (!this.isInflating()) {
-                double health = this.getHealth();
-                double max = this.getMaxHealth();
-                int stage = this.getStage();
-                double inflateThreshold = max * Math.max(0.25, 0.75 - (0.25 * stage));
-                double deflateThreshold = max * Math.min(1, 1 - 0.25 * stage);
-
-                if (!this.isRegenerating()) {
-                    if (health <= inflateThreshold) {
-                        this.inflate();
-                    } else if (health > deflateThreshold) {
-                        this.setStage(stage - 1);
-                        this.playSound(this.isBaby() ? ModSounds.CREEPER_GIRL_DEFLATE_MINION.get() : ModSounds.CREEPER_GIRL_DEFLATE.get());
-                    }
-                } else {
-                    if (this.shouldStopRegenerating()) this.setRegenerating(false);
-
-                    if (health > deflateThreshold) {
-                        this.setStage(stage - 1);
-                        this.inflateForLength(stage == 3 ? 30 : 25);
-                    }
-                }
-            }
+            this.updateHealthDrivenStage();
         }
 
         super.tick();
+    }
+
+    private AnimationState getInflationAnimation(int stage) {
+        return this.isCharged() ? switch (stage) {
+            case 1 -> this.inflateCharged1Animation;
+            case 2 -> this.inflateCharged2Animation;
+            case 3 -> this.inflateCharged3Animation;
+            default -> null;
+        } : switch (stage) {
+            case 1 -> this.inflate1Animation;
+            case 2 -> this.inflate2Animation;
+            case 3 -> this.inflate3Animation;
+            default -> null;
+        };
+    }
+
+    private AnimationState getRegenerationAnimation(int stage) {
+        return switch (stage) {
+            case 2 -> this.regen1Animation;
+            case 1 -> this.regen2Animation;
+            case 0 -> this.regen3Animation;
+            default -> null;
+        };
     }
 
     /**
@@ -658,32 +776,36 @@ public class CreeperGirl extends InflatableMobGirl {
         super.setupAnimationStates();
 
         int stage = this.getStage();
-        boolean inflating = this.isVisuallyInflating();
+        boolean transitioning = this.isVisuallyTransitioning();
         boolean regenerating = this.isRegenerating();
         boolean charged = this.isCharged();
         boolean sitting = this.isInSittingPose();
 
         // Inflation Animations
-        if (inflating) {
+        if (transitioning) {
             this.stopAllFromExcept(this.idleAnimations);
 
-            int inflateIndex = Math.clamp(
-                    stage + (regenerating ? 3 : charged ? 5 : -1),
-                    0,
-                    this.inflateAnimations.size() - 1
-            );
+            AnimationState animation;
 
-            AnimationState inflateAnimation = this.inflateAnimations.get(inflateIndex);
+            if (regenerating) {
+                animation = getRegenerationAnimation(stage);
+            } else if (this.isVisuallyInflating()) {
+                animation = getInflationAnimation(stage);
+            } else {
+                animation = null;
+            }
 
-            this.stopAllFromExcept(this.inflateAnimations, inflateAnimation);
-            inflateAnimation.startIfStopped(this.tickCount);
+            this.stopAllFromExcept(this.inflateAnimations, animation);
+            if (animation != null) {
+                this.startTransitionAnimation(animation);
+            }
         } else {
             this.stopAllFromExcept(this.inflateAnimations);
 
             int idleIndex = Math.clamp(
                     stage + (regenerating ? 2 : charged ? 6 : 0),
                     0,
-                    this.inflateAnimations.size() - 1
+                    this.idleAnimations.size() - 1
             );
 
             AnimationState idleAnimation = this.idleAnimations.get(idleIndex);
@@ -698,7 +820,7 @@ public class CreeperGirl extends InflatableMobGirl {
                 int sittingIndex = Math.clamp(
                         stage + (charged ? 3 : 0),
                         0,
-                        this.inflateAnimations.size() - 1
+                        this.sittingAnimations.size() - 1
                 );
 
                 sittingAnimation = this.sittingAnimations.get(sittingIndex);
