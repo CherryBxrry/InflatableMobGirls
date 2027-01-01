@@ -54,6 +54,10 @@ public class CreeperGirlRenderer extends AgeableMobRenderer<CreeperGirl, Creeper
         state.inflate2Animation.copyFrom(entity.inflate2Animation);
         state.inflate3Animation.copyFrom(entity.inflate3Animation);
 
+        state.inflateSitting1Animation.copyFrom(entity.inflateSitting1Animation);
+        state.inflateSitting2Animation.copyFrom(entity.inflateSitting2Animation);
+        state.inflateSitting3Animation.copyFrom(entity.inflateSitting3Animation);
+
         state.inflateCharged1Animation.copyFrom(entity.inflateCharged1Animation);
         state.inflateCharged2Animation.copyFrom(entity.inflateCharged2Animation);
         state.inflateCharged3Animation.copyFrom(entity.inflateCharged3Animation);

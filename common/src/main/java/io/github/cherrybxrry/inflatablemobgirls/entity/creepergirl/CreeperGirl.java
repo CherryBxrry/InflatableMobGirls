@@ -628,7 +628,7 @@ public class CreeperGirl extends InflatableMobGirl {
 
     @Override
     public boolean isOrderedToSit() {
-        return super.isOrderedToSit() || this.getStage() == 3;
+        return super.isOrderedToSit();
     }
 
     @Override
@@ -655,12 +655,12 @@ public class CreeperGirl extends InflatableMobGirl {
             return 20;
         }
 
-        if (this.isBaby()) {
-            return newStage == this.getMaxStage() ? 46 : 16;
+        if (newStage == this.getMaxStage()) {
+            return this.isCharged() ? 54 : 47;
         }
 
-        if (newStage == this.getMaxStage()) {
-            return this.isCharged() ? 52 : 46;
+        if (this.isBaby()) {
+            return 16;
         }
 
         return 36;
@@ -838,8 +838,6 @@ public class CreeperGirl extends InflatableMobGirl {
 
             AnimationState transitionAnimation;
 
-            System.out.println(cause + ", " + direction + ", " + stage);
-
             if (cause == StageTransitionCause.REGENERATION) {
                 transitionAnimation = getRegenerationAnimation(stage);
             } else if (direction == StageTransitionDirection.INFLATING) {
@@ -849,8 +847,6 @@ public class CreeperGirl extends InflatableMobGirl {
             } else {
                 transitionAnimation = null;
             }
-
-            System.out.println(transitionAnimation);
 
             this.stopAllFromExcept(this.transitionAnimations, transitionAnimation);
             if (transitionAnimation != null) {
@@ -921,8 +917,16 @@ public class CreeperGirl extends InflatableMobGirl {
     private void explodeCreeperGirl() {
         if (this.level() instanceof ServerLevel level) {
             float explosionMultiplier = this.isCharged() ? 2.0F : 1.0F;
+
             level.explode(this, this.getX(), this.getY(), this.getZ(), this.explosionRadius * explosionMultiplier, Level.ExplosionInteraction.NONE);
             this.spawnLingeringCloud();
+
+            float explosionHealthThreshold = this.getMaxHealth() * 0.25F;
+
+            if (this.getHealth() > explosionHealthThreshold) {
+                this.setHealth(explosionHealthThreshold);
+            }
+
             if (!this.isTame() || this.isBaby()) {
                 if (this.isTame()) {
                     LivingEntity owner = this.getOwner();
