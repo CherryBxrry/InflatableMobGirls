@@ -67,7 +67,6 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
 
     private static final String TAG_FLOATING = "Floating";
     private static final String TAG_FUEL = "Fuel";
-    private static final String TAG_PENDING_INFLATE_ITEM_CONSUMPTION = "PendingInflateItemConsumption";
 
     private static final boolean DEFAULT_FLOATING = false;
     private static final int DEFAULT_FUEL_LEVEL = 0;
@@ -97,8 +96,6 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
     private @Nullable LivingEntity hoverTarget;
     private double hoverTargetY = Double.NaN;
     private float hoverHeightOffset;
-
-    private boolean pendingInflateItemConsumption;
 
     // Animations
     public final AnimationState idleFloat0Animation = new AnimationState();
@@ -220,7 +217,6 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         super.addAdditionalSaveData(output);
         output.putBoolean(TAG_FLOATING, this.isFloating());
         output.putInt(TAG_FUEL, this.getFuelLevel());
-        output.putBoolean(TAG_PENDING_INFLATE_ITEM_CONSUMPTION, this.pendingInflateItemConsumption);
 
         VariantUtils.writeVariant(output, this.getVariant());
     }
@@ -233,7 +229,6 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         super.readAdditionalSaveData(input);
         this.setFloating(input.getBooleanOr(TAG_FLOATING, DEFAULT_FLOATING));
         this.setFuelLevel(input.getIntOr(TAG_FUEL, DEFAULT_FUEL_LEVEL));
-        this.pendingInflateItemConsumption = input.getBooleanOr(TAG_PENDING_INFLATE_ITEM_CONSUMPTION, false);
 
         VariantUtils.readVariant(input, ModRegistries.BLAZE_GIRL_VARIANT).ifPresent(this::setVariant);
     }
@@ -420,7 +415,7 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         if (!this.level().isClientSide()) {
             ItemStack heldItem = this.getMainHandItem();
 
-            if (this.pendingInflateItemConsumption) {
+            if (this.getTransitionCause() == StageTransitionCause.ITEM) {
                 if (this.isInflating() && this.getTransitionTime() >= 30) {
                     ItemStack remainder = this.getInflateRemainder(heldItem);
 
@@ -429,12 +424,9 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
                     }
 
                     this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-                    this.pendingInflateItemConsumption = false;
                 }
             } else if (this.isInflateItem(heldItem) && !this.isTransitioning()) {
-                if (this.tryInflate(StageTransitionCause.ITEM)) {
-                    this.pendingInflateItemConsumption = true;
-                }
+                this.tryInflate(StageTransitionCause.ITEM);
             }
 
             if (this.onGround()) this.setFloating(false);
@@ -621,11 +613,11 @@ public class BlazeGirl extends InflatableFlyingMobGirl {
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {
-            if (this.isInflateItem(itemStack) && this.getMainHandItem().isEmpty() && this.tryInflate(StageTransitionCause.ITEM)) {
+            if (this.isInflateItem(itemStack) && this.getMainHandItem().isEmpty()
+                    && this.tryInflate(StageTransitionCause.ITEM)) {
                 if (!this.level().isClientSide()) {
                     this.setItemInHand(InteractionHand.MAIN_HAND, itemStack.split(1));
                     this.setGuaranteedDrop(EquipmentSlot.MAINHAND);
-                    this.pendingInflateItemConsumption = true;
 
                     return InteractionResult.SUCCESS_SERVER;
                 }

@@ -6,6 +6,7 @@ import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.world.entity.AnimationState;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
@@ -35,13 +36,34 @@ public class CreeperGirlModel extends CreeperGirlBaseModel {
     private final KeyframeAnimation inflate1Animation;
     private final KeyframeAnimation inflate2Animation;
     private final KeyframeAnimation inflate3Animation;
-    private final KeyframeAnimation regen1Animation;
-    private final KeyframeAnimation regen2Animation;
-    private final KeyframeAnimation regen3Animation;
+
+    private final KeyframeAnimation inflateSitting1Animation;
+    private final KeyframeAnimation inflateSitting2Animation;
+    private final KeyframeAnimation inflateSitting3Animation;
 
     private final KeyframeAnimation inflateCharged1Animation;
     private final KeyframeAnimation inflateCharged2Animation;
     private final KeyframeAnimation inflateCharged3Animation;
+
+    private final KeyframeAnimation inflateSittingCharged1Animation;
+    private final KeyframeAnimation inflateSittingCharged2Animation;
+    private final KeyframeAnimation inflateSittingCharged3Animation;
+
+    private final KeyframeAnimation deflate0Animation;
+    private final KeyframeAnimation deflate1Animation;
+
+    private final KeyframeAnimation deflateSitting0Animation;
+    private final KeyframeAnimation deflateSitting1Animation;
+
+    private final KeyframeAnimation deflateCharged0Animation;
+    private final KeyframeAnimation deflateCharged1Animation;
+
+    private final KeyframeAnimation deflateSittingCharged0Animation;
+    private final KeyframeAnimation deflateSittingCharged1Animation;
+
+    private final KeyframeAnimation regen1Animation;
+    private final KeyframeAnimation regen2Animation;
+    private final KeyframeAnimation regen3Animation;
 
     public CreeperGirlModel(ModelPart root) {
         super(root, CreeperGirlAnimation.WALK, CreeperGirlAnimation.ATTACK);
@@ -75,13 +97,34 @@ public class CreeperGirlModel extends CreeperGirlBaseModel {
         this.inflate1Animation = CreeperGirlAnimation.INFLATE1.bake(root);
         this.inflate2Animation = CreeperGirlAnimation.INFLATE2.bake(root);
         this.inflate3Animation = CreeperGirlAnimation.INFLATE3.bake(root);
-        this.regen1Animation = CreeperGirlAnimation.REGEN1.bake(root);
-        this.regen2Animation = CreeperGirlAnimation.REGEN2.bake(root);
-        this.regen3Animation = CreeperGirlAnimation.REGEN3.bake(root);
+
+        this.inflateSitting1Animation = CreeperGirlAnimation.INFLATE_SITTING1.bake(root);
+        this.inflateSitting2Animation = CreeperGirlAnimation.INFLATE_SITTING2.bake(root);
+        this.inflateSitting3Animation = CreeperGirlAnimation.INFLATE_SITTING3.bake(root);
 
         this.inflateCharged1Animation = CreeperGirlAnimation.INFLATE_CHARGED1.bake(root);
         this.inflateCharged2Animation = CreeperGirlAnimation.INFLATE_CHARGED2.bake(root);
         this.inflateCharged3Animation = CreeperGirlAnimation.INFLATE_CHARGED3.bake(root);
+
+        this.inflateSittingCharged1Animation = CreeperGirlAnimation.INFLATE_SITTING_CHARGED1.bake(root);
+        this.inflateSittingCharged2Animation = CreeperGirlAnimation.INFLATE_SITTING_CHARGED2.bake(root);
+        this.inflateSittingCharged3Animation = CreeperGirlAnimation.INFLATE_SITTING_CHARGED3.bake(root);
+
+        this.deflate0Animation = CreeperGirlAnimation.DEFLATE0.bake(root);
+        this.deflate1Animation = CreeperGirlAnimation.DEFLATE1.bake(root);
+
+        this.deflateSitting0Animation = CreeperGirlAnimation.DEFLATE_SITTING0.bake(root);
+        this.deflateSitting1Animation = CreeperGirlAnimation.DEFLATE_SITTING1.bake(root);
+
+        this.deflateCharged0Animation = CreeperGirlAnimation.DEFLATE_CHARGED0.bake(root);
+        this.deflateCharged1Animation = CreeperGirlAnimation.DEFLATE_CHARGED1.bake(root);
+
+        this.deflateSittingCharged0Animation = CreeperGirlAnimation.DEFLATE_SITTING_CHARGED0.bake(root);
+        this.deflateSittingCharged1Animation = CreeperGirlAnimation.DEFLATE_SITTING_CHARGED1.bake(root);
+
+        this.regen1Animation = CreeperGirlAnimation.REGEN1.bake(root);
+        this.regen2Animation = CreeperGirlAnimation.REGEN2.bake(root);
+        this.regen3Animation = CreeperGirlAnimation.REGEN3.bake(root);
     }
 
     @Override
@@ -216,12 +259,33 @@ public class CreeperGirlModel extends CreeperGirlBaseModel {
         this.inflate1Animation.apply(state.inflate1Animation, state.ageInTicks);
         this.inflate2Animation.apply(state.inflate2Animation, state.ageInTicks);
         this.inflate3Animation.apply(state.inflate3Animation, state.ageInTicks);
-        this.regen1Animation.apply(state.regen1Animation, state.ageInTicks);
-        this.regen2Animation.apply(state.regen2Animation, state.ageInTicks);
-        this.regen3Animation.apply(state.regen3Animation, state.ageInTicks);
+
+        this.inflateSitting1Animation.apply(state.inflateSitting1Animation, state.ageInTicks);
+        this.inflateSitting2Animation.apply(state.inflateSitting2Animation, state.ageInTicks);
+        this.inflateSitting3Animation.apply(state.inflateSitting3Animation, state.ageInTicks);
 
         this.inflateCharged1Animation.apply(state.inflateCharged1Animation, state.ageInTicks);
         this.inflateCharged2Animation.apply(state.inflateCharged2Animation, state.ageInTicks);
         this.inflateCharged3Animation.apply(state.inflateCharged3Animation, state.ageInTicks);
+
+        this.inflateSittingCharged1Animation.apply(state.inflateSittingCharged1Animation, state.ageInTicks);
+        this.inflateSittingCharged2Animation.apply(state.inflateSittingCharged2Animation, state.ageInTicks);
+        this.inflateSittingCharged3Animation.apply(state.inflateSittingCharged3Animation, state.ageInTicks);
+
+        this.deflate0Animation.apply(state.deflate0Animation, state.ageInTicks);
+        this.deflate1Animation.apply(state.deflate1Animation, state.ageInTicks);
+
+        this.deflateSitting0Animation.apply(state.deflateSitting0Animation, state.ageInTicks);
+        this.deflateSitting1Animation.apply(state.deflateSitting1Animation, state.ageInTicks);
+
+        this.deflateCharged0Animation.apply(state.deflateCharged0Animation, state.ageInTicks);
+        this.deflateCharged1Animation.apply(state.deflateCharged1Animation, state.ageInTicks);
+
+        this.deflateSittingCharged0Animation.apply(state.deflateSittingCharged0Animation, state.ageInTicks);
+        this.deflateSittingCharged1Animation.apply(state.deflateSittingCharged1Animation, state.ageInTicks);
+
+        this.regen1Animation.apply(state.regen1Animation, state.ageInTicks);
+        this.regen2Animation.apply(state.regen2Animation, state.ageInTicks);
+        this.regen3Animation.apply(state.regen3Animation, state.ageInTicks);
     }
 }

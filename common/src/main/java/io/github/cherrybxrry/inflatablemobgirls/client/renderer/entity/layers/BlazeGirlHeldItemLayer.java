@@ -13,7 +13,7 @@ public class BlazeGirlHeldItemLayer extends TwoHandedItemLayer<BlazeGirlRenderSt
 
     @Override
     protected boolean shouldRender(BlazeGirlRenderState state) {
-        return state.isInflating;
+        return state.isInflating && state.transitionProgress > 0;
     }
 
     @Override

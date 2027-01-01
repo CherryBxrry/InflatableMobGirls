@@ -57,7 +57,7 @@ public class MeleeAttackAnimatedGoal extends Goal {
     }
 
     public boolean canContinueToUse() {
-        if (this.inflatableMobGirl.isInflating()) return false;
+        if (this.inflatableMobGirl.isTransitioning()) return false;
 
         LivingEntity target = this.inflatableMobGirl.getTarget();
         if (target == null) {
@@ -85,7 +85,7 @@ public class MeleeAttackAnimatedGoal extends Goal {
     }
 
     protected boolean isImmobile() {
-        return this.inflatableMobGirl.isInflating();
+        return this.inflatableMobGirl.isTransitioning();
     }
 
     public void start() {

@@ -23,9 +23,8 @@ public abstract class InflatableMobGirlRenderState extends LivingEntityRenderSta
         state.transitionCause = entity.getTransitionCause();
         state.transitionProgress = entity.getTransitionProgress();
 
-        state.isSpawner =
-                entity.level().getEntity(entity.getUUID()) == null
-                        && entity.isAlive()
-                        && entity.tickCount <= 0;
+        state.isSpawner = entity.level().getEntity(entity.getUUID()) == null
+                && entity.isAlive()
+                && entity.tickCount <= 0;
     }
 }

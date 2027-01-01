@@ -626,7 +626,7 @@ public class GhastGirl extends InflatableFlyingMobGirl implements PlayerRideable
 
     @Override
     public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
-        if (this.isInflating() || this.getPassengers().contains(player)) return InteractionResult.PASS;
+        if (this.isTransitioning() || this.getPassengers().contains(player)) return InteractionResult.PASS;
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (!itemStack.isEmpty()) {

@@ -53,13 +53,26 @@ public class CreeperGirlRenderer extends AgeableMobRenderer<CreeperGirl, Creeper
         state.inflate1Animation.copyFrom(entity.inflate1Animation);
         state.inflate2Animation.copyFrom(entity.inflate2Animation);
         state.inflate3Animation.copyFrom(entity.inflate3Animation);
-        state.regen1Animation.copyFrom(entity.regen1Animation);
-        state.regen2Animation.copyFrom(entity.regen2Animation);
-        state.regen3Animation.copyFrom(entity.regen3Animation);
 
         state.inflateCharged1Animation.copyFrom(entity.inflateCharged1Animation);
         state.inflateCharged2Animation.copyFrom(entity.inflateCharged2Animation);
         state.inflateCharged3Animation.copyFrom(entity.inflateCharged3Animation);
+
+        state.deflate0Animation.copyFrom(entity.deflate0Animation);
+        state.deflate1Animation.copyFrom(entity.deflate1Animation);
+
+        state.deflateSitting0Animation.copyFrom(entity.deflateSitting0Animation);
+        state.deflateSitting1Animation.copyFrom(entity.deflateSitting1Animation);
+
+        state.deflateCharged0Animation.copyFrom(entity.deflateCharged0Animation);
+        state.deflateCharged1Animation.copyFrom(entity.deflateCharged1Animation);
+
+        state.deflateSittingCharged0Animation.copyFrom(entity.deflateSittingCharged0Animation);
+        state.deflateSittingCharged1Animation.copyFrom(entity.deflateSittingCharged1Animation);
+
+        state.regen1Animation.copyFrom(entity.regen1Animation);
+        state.regen2Animation.copyFrom(entity.regen2Animation);
+        state.regen3Animation.copyFrom(entity.regen3Animation);
 
         state.attackAnimation.copyFrom(entity.attackAnimation);
 

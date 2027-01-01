@@ -149,13 +149,34 @@ public class CreeperGirl extends InflatableMobGirl {
     public final AnimationState inflate1Animation = new AnimationState();
     public final AnimationState inflate2Animation = new AnimationState();
     public final AnimationState inflate3Animation = new AnimationState();
-    public final AnimationState regen1Animation = new AnimationState();
-    public final AnimationState regen2Animation = new AnimationState();
-    public final AnimationState regen3Animation = new AnimationState();
+
+    public final AnimationState inflateSitting1Animation = new AnimationState();
+    public final AnimationState inflateSitting2Animation = new AnimationState();
+    public final AnimationState inflateSitting3Animation = new AnimationState();
 
     public final AnimationState inflateCharged1Animation = new AnimationState();
     public final AnimationState inflateCharged2Animation = new AnimationState();
     public final AnimationState inflateCharged3Animation = new AnimationState();
+
+    public final AnimationState inflateSittingCharged1Animation = new AnimationState();
+    public final AnimationState inflateSittingCharged2Animation = new AnimationState();
+    public final AnimationState inflateSittingCharged3Animation = new AnimationState();
+
+    public final AnimationState deflate0Animation = new AnimationState();
+    public final AnimationState deflate1Animation = new AnimationState();
+
+    public final AnimationState deflateSitting0Animation = new AnimationState();
+    public final AnimationState deflateSitting1Animation = new AnimationState();
+
+    public final AnimationState deflateCharged0Animation = new AnimationState();
+    public final AnimationState deflateCharged1Animation = new AnimationState();
+
+    public final AnimationState deflateSittingCharged0Animation = new AnimationState();
+    public final AnimationState deflateSittingCharged1Animation = new AnimationState();
+
+    public final AnimationState regen1Animation = new AnimationState();
+    public final AnimationState regen2Animation = new AnimationState();
+    public final AnimationState regen3Animation = new AnimationState();
 
     public final AnimationState attackAnimation = new AnimationState();
 
@@ -181,16 +202,30 @@ public class CreeperGirl extends InflatableMobGirl {
             this.sitCharged2Animation
     );
 
-    public final List<AnimationState> inflateAnimations = List.of(
+    public final List<AnimationState> transitionAnimations = List.of(
             this.inflate1Animation,
             this.inflate2Animation,
             this.inflate3Animation,
-            this.regen3Animation,
-            this.regen2Animation,
-            this.regen1Animation,
             this.inflateCharged1Animation,
             this.inflateCharged2Animation,
-            this.inflateCharged3Animation
+            this.inflateCharged3Animation,
+            this.inflateSitting1Animation,
+            this.inflateSitting2Animation,
+            this.inflateSitting3Animation,
+            this.inflateSittingCharged1Animation,
+            this.inflateSittingCharged2Animation,
+            this.inflateSittingCharged3Animation,
+            this.deflate0Animation,
+            this.deflate1Animation,
+            this.deflateSitting0Animation,
+            this.deflateSitting1Animation,
+            this.deflateCharged0Animation,
+            this.deflateCharged1Animation,
+            this.deflateSittingCharged0Animation,
+            this.deflateSittingCharged1Animation,
+            this.regen3Animation,
+            this.regen2Animation,
+            this.regen1Animation
     );
 
     /**
@@ -617,7 +652,7 @@ public class CreeperGirl extends InflatableMobGirl {
         }
 
         if (direction == StageTransitionDirection.DEFLATING) {
-            return 0;
+            return 20;
         }
 
         if (this.isBaby()) {
@@ -682,8 +717,7 @@ public class CreeperGirl extends InflatableMobGirl {
     private void updateHealthDrivenStage() {
         float health = this.getHealth();
 
-        if (Float.isNaN(this.lastObservedHealth)
-                || Float.compare(health, this.lastObservedHealth) != 0) {
+        if (Float.isNaN(this.lastObservedHealth) || Float.compare(health, this.lastObservedHealth) != 0) {
             this.healthStageCheckPending = true;
         }
 
@@ -717,8 +751,6 @@ public class CreeperGirl extends InflatableMobGirl {
             }
         }
 
-        // The current health has been evaluated, and no more
-        // transitions are required for this health value.
         this.lastObservedHealth = health;
         this.healthStageCheckPending = false;
     }
@@ -745,16 +777,34 @@ public class CreeperGirl extends InflatableMobGirl {
         super.tick();
     }
 
-    private AnimationState getInflationAnimation(int stage) {
-        return this.isCharged() ? switch (stage) {
-            case 1 -> this.inflateCharged1Animation;
-            case 2 -> this.inflateCharged2Animation;
-            case 3 -> this.inflateCharged3Animation;
+    private AnimationState getInflationAnimation(int stage, boolean charged, boolean sitting) {
+        return switch (stage) {
+            case 1 -> charged
+                    ? (sitting ? this.inflateSittingCharged1Animation : this.inflateCharged1Animation)
+                    : (sitting ? this.inflateSitting1Animation : this.inflate1Animation);
+
+            case 2 -> charged
+                    ? (sitting ? this.inflateSittingCharged2Animation : this.inflateCharged2Animation)
+                    : (sitting ? this.inflateSitting2Animation : this.inflate2Animation);
+
+            case 3 -> charged
+                    ? (sitting ? this.inflateSittingCharged3Animation : this.inflateCharged3Animation)
+                    : (sitting ? this.inflateSitting3Animation : this.inflate3Animation);
+
             default -> null;
-        } : switch (stage) {
-            case 1 -> this.inflate1Animation;
-            case 2 -> this.inflate2Animation;
-            case 3 -> this.inflate3Animation;
+        };
+    }
+
+    private AnimationState getDeflationAnimation(int stage, boolean charged, boolean sitting) {
+        return switch (stage) {
+            case 0 -> charged
+                    ? (sitting ? this.deflateSittingCharged0Animation : this.deflateCharged0Animation)
+                    : (sitting ? this.deflateSitting0Animation : this.deflate0Animation);
+
+            case 1 -> charged
+                    ? (sitting ? this.deflateSittingCharged1Animation : this.deflateCharged1Animation)
+                    : (sitting ? this.deflateSitting1Animation : this.deflate1Animation);
+
             default -> null;
         };
     }
@@ -776,31 +826,38 @@ public class CreeperGirl extends InflatableMobGirl {
         super.setupAnimationStates();
 
         int stage = this.getStage();
-        boolean transitioning = this.isVisuallyTransitioning();
+        StageTransitionCause cause = this.getTransitionCause();
+        StageTransitionDirection direction = this.getTransitionDirection();
         boolean regenerating = this.isRegenerating();
         boolean charged = this.isCharged();
         boolean sitting = this.isInSittingPose();
 
-        // Inflation Animations
-        if (transitioning) {
+        // Transition Animations
+        if (this.isVisuallyTransitioning()) {
             this.stopAllFromExcept(this.idleAnimations);
 
-            AnimationState animation;
+            AnimationState transitionAnimation;
 
-            if (this.getTransitionCause() == StageTransitionCause.REGENERATION) {
-                animation = getRegenerationAnimation(stage);
-            } else if (this.isVisuallyInflating()) {
-                animation = getInflationAnimation(stage);
+            System.out.println(cause + ", " + direction + ", " + stage);
+
+            if (cause == StageTransitionCause.REGENERATION) {
+                transitionAnimation = getRegenerationAnimation(stage);
+            } else if (direction == StageTransitionDirection.INFLATING) {
+                transitionAnimation = getInflationAnimation(stage, charged, sitting);
+            } else if (direction == StageTransitionDirection.DEFLATING) {
+                transitionAnimation = getDeflationAnimation(stage, charged, sitting);
             } else {
-                animation = null;
+                transitionAnimation = null;
             }
 
-            this.stopAllFromExcept(this.inflateAnimations, animation);
-            if (animation != null) {
-                this.startTransitionAnimation(animation);
+            System.out.println(transitionAnimation);
+
+            this.stopAllFromExcept(this.transitionAnimations, transitionAnimation);
+            if (transitionAnimation != null) {
+                this.startTransitionAnimation(transitionAnimation);
             }
         } else {
-            this.stopAllFromExcept(this.inflateAnimations);
+            this.stopAllFromExcept(this.transitionAnimations);
 
             int idleIndex = Math.clamp(
                     stage + (regenerating ? 2 : charged ? 6 : 0),
@@ -814,7 +871,7 @@ public class CreeperGirl extends InflatableMobGirl {
             idleAnimation.startIfStopped(this.tickCount);
         }
 
-        if (sitting && stage != 3) {
+        if (sitting && stage != 3 && (!this.isVisuallyTransitioning() || regenerating)) {
             AnimationState sittingAnimation;
             if (!regenerating) {
                 int sittingIndex = Math.clamp(
@@ -914,7 +971,7 @@ public class CreeperGirl extends InflatableMobGirl {
      */
     @Override
     public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float damage) {
-        if (this.isInflating()) return false;
+        if (this.isTransitioning()) return false;
         boolean hurt = super.hurtServer(level, source, damage);
 
         if (this.isMaxStage()) {

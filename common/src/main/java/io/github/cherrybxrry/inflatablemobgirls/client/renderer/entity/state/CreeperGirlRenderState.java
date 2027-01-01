@@ -29,13 +29,34 @@ public class CreeperGirlRenderState extends InflatableMobGirlRenderState {
     public final AnimationState inflate1Animation = new AnimationState();
     public final AnimationState inflate2Animation = new AnimationState();
     public final AnimationState inflate3Animation = new AnimationState();
-    public final AnimationState regen1Animation = new AnimationState();
-    public final AnimationState regen2Animation = new AnimationState();
-    public final AnimationState regen3Animation = new AnimationState();
+
+    public final AnimationState inflateSitting1Animation = new AnimationState();
+    public final AnimationState inflateSitting2Animation = new AnimationState();
+    public final AnimationState inflateSitting3Animation = new AnimationState();
 
     public final AnimationState inflateCharged1Animation = new AnimationState();
     public final AnimationState inflateCharged2Animation = new AnimationState();
     public final AnimationState inflateCharged3Animation = new AnimationState();
+
+    public final AnimationState inflateSittingCharged1Animation = new AnimationState();
+    public final AnimationState inflateSittingCharged2Animation = new AnimationState();
+    public final AnimationState inflateSittingCharged3Animation = new AnimationState();
+
+    public final AnimationState deflate0Animation = new AnimationState();
+    public final AnimationState deflate1Animation = new AnimationState();
+
+    public final AnimationState deflateSitting0Animation = new AnimationState();
+    public final AnimationState deflateSitting1Animation = new AnimationState();
+
+    public final AnimationState deflateCharged0Animation = new AnimationState();
+    public final AnimationState deflateCharged1Animation = new AnimationState();
+
+    public final AnimationState deflateSittingCharged0Animation = new AnimationState();
+    public final AnimationState deflateSittingCharged1Animation = new AnimationState();
+
+    public final AnimationState regen1Animation = new AnimationState();
+    public final AnimationState regen2Animation = new AnimationState();
+    public final AnimationState regen3Animation = new AnimationState();
 
     public final AnimationState attackAnimation = new AnimationState();
 
