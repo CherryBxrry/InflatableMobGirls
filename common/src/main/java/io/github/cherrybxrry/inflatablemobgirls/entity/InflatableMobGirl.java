@@ -48,12 +48,14 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
     private static final EntityDataAccessor<Long> DATA_ANGER_END_TIME;
     protected static final EntityDataAccessor<Byte> DATA_STAGE;
     public static final EntityDataAccessor<Long> DATA_LAST_TRANSITION_TICK;
+    public static final EntityDataAccessor<Byte> DATA_TRANSITION_CAUSE;
     public static final EntityDataAccessor<Byte> DATA_TRANSITION_DIRECTION;
     public static final EntityDataAccessor<Long> DATA_TRANSITION_TICKS;
 
 
     private static final String TAG_LAST_INFLATE_TICK = "LastTransitionTick";
     private static final String TAG_STAGE = "Stage";
+    private static final String TAG_TRANSITION_CAUSE = "TransitionCause";
     private static final String TAG_TRANSITION_DIRECTION = "TransitionDirection";
     private static final String TAG_TRANSITION_ELAPSED_TICKS = "TransitionElapsedTicks";
     private static final String TAG_TRANSITION_TICKS = "TransitionTicks";
@@ -82,6 +84,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         entityData.define(DATA_TRANSITION_TICKS, DEFAULT_TRANSITION_TICKS);
         entityData.define(DATA_LAST_TRANSITION_TICK, DEFAULT_LAST_TRANSITION_TICKS);
         entityData.define(DATA_STAGE, DEFAULT_STAGE);
+        entityData.define(DATA_TRANSITION_CAUSE, (byte) StageTransitionCause.NONE.ordinal());
         entityData.define(DATA_TRANSITION_DIRECTION, (byte) StageTransitionDirection.NONE.ordinal());
         entityData.define(DATA_ANGER_END_TIME, DEFAULT_ANGER_END_TIME);
     }
@@ -97,6 +100,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
     @Override
     protected void addAdditionalSaveData(@NonNull ValueOutput output) {
         super.addAdditionalSaveData(output);
+        output.putByte(TAG_TRANSITION_CAUSE, this.entityData.get(DATA_TRANSITION_CAUSE));
         output.putByte(TAG_TRANSITION_DIRECTION, this.entityData.get(DATA_TRANSITION_DIRECTION));
         output.putLong(TAG_TRANSITION_TICKS, this.entityData.get(DATA_TRANSITION_TICKS));
         output.putLong(TAG_LAST_INFLATE_TICK, this.entityData.get(DATA_LAST_TRANSITION_TICK));
@@ -111,6 +115,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         this.setTransitionLength(input.getLongOr(TAG_TRANSITION_TICKS, DEFAULT_TRANSITION_TICKS));
         this.resetLastTransitionTick(input.getLongOr(TAG_LAST_INFLATE_TICK, DEFAULT_LAST_TRANSITION_TICKS));
         this.setStageImmediately(input.getIntOr(TAG_STAGE, DEFAULT_STAGE));
+        this.setTransitionCause(input.getByteOr(TAG_TRANSITION_CAUSE, (byte) StageTransitionCause.NONE.ordinal()));
         this.setTransitionDirection(input.getByteOr(TAG_TRANSITION_DIRECTION, (byte) StageTransitionDirection.NONE.ordinal()));
 
         long elapsedTicks = input.getLongOr(TAG_TRANSITION_ELAPSED_TICKS, -1L);
@@ -173,18 +178,30 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         return this.getStage() == this.getMaxStage();
     }
 
-    protected void setTransitionDirection(StageTransitionDirection direction) {
-        this.setTransitionDirection((byte) direction.ordinal());
+    public StageTransitionCause getTransitionCause() {
+        int id = this.entityData.get(DATA_TRANSITION_CAUSE);
+
+        StageTransitionCause[] causes = StageTransitionCause.values();
+
+        if (id < 0 || id >= causes.length) {
+            return StageTransitionCause.NONE;
+        }
+
+        return causes[id];
     }
 
-    private void setTransitionDirection(byte direction) {
-        StageTransitionDirection[] directions = StageTransitionDirection.values();
+    protected void setTransitionCause(StageTransitionCause transitionCause) {
+        this.setTransitionCause((byte) transitionCause.ordinal());
+    }
 
-        if (direction < 0 || direction >= directions.length) {
+    private void setTransitionCause(byte cause) {
+        StageTransitionCause[] causes = StageTransitionCause.values();
+
+        if (cause < 0 || cause >= causes.length) {
             return;
         }
 
-        entityData.set(DATA_TRANSITION_DIRECTION, direction);
+        this.entityData.set(DATA_TRANSITION_CAUSE, cause);
     }
 
     public StageTransitionDirection getTransitionDirection() {
@@ -197,6 +214,20 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         }
 
         return directions[id];
+    }
+
+    protected void setTransitionDirection(StageTransitionDirection direction) {
+        this.setTransitionDirection((byte) direction.ordinal());
+    }
+
+    private void setTransitionDirection(byte direction) {
+        StageTransitionDirection[] directions = StageTransitionDirection.values();
+
+        if (direction < 0 || direction >= directions.length) {
+            return;
+        }
+
+        entityData.set(DATA_TRANSITION_DIRECTION, direction);
     }
 
     @VisibleForTesting
@@ -341,7 +372,8 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         if (transitionLength > 0) {
             this.startStageTransition(
                     transitionDirection,
-                    transitionLength
+                    transitionLength,
+                    cause
             );
         }
 
@@ -412,14 +444,18 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
 
     }
 
-    protected final void startStageTransition(StageTransitionDirection direction, int duration) {
+    protected final void startStageTransition(
+            StageTransitionDirection direction,
+            int duration,
+            StageTransitionCause cause
+    ) {
         if (direction == StageTransitionDirection.NONE || duration <= 0) {
             return;
         }
 
         this.setTransitionDirection(direction);
-
         this.setTransitionLength(duration);
+        this.setTransitionCause(cause);
 
         this.gameEvent(GameEvent.ENTITY_ACTION);
 
@@ -600,6 +636,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
         } else if (this.getTransitionDirection() != StageTransitionDirection.NONE && this.hasTransitioned()) {
+            this.setTransitionCause(StageTransitionCause.NONE);
             this.setTransitionDirection(StageTransitionDirection.NONE);
         }
     }
@@ -676,6 +713,7 @@ public abstract class InflatableMobGirl extends TamableAnimal implements Neutral
         DATA_ANGER_END_TIME = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.LONG);
         PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
         DATA_STAGE = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.BYTE);
+        DATA_TRANSITION_CAUSE = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.BYTE);
         DATA_TRANSITION_DIRECTION = SynchedEntityData.defineId(InflatableMobGirl.class, EntityDataSerializers.BYTE);
     }
 

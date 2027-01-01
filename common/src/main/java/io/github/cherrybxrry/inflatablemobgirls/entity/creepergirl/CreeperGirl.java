@@ -421,7 +421,7 @@ public class CreeperGirl extends InflatableMobGirl {
             }
         }
 
-        if ((this.getStage() == 3 && !this.isFood(itemStack)) || this.isInflating()) {
+        if ((this.getStage() == 3 && !this.isFood(itemStack)) || this.isTransitioning()) {
             return InteractionResult.PASS;
         }
 
@@ -787,7 +787,7 @@ public class CreeperGirl extends InflatableMobGirl {
 
             AnimationState animation;
 
-            if (regenerating) {
+            if (this.getTransitionCause() == StageTransitionCause.REGENERATION) {
                 animation = getRegenerationAnimation(stage);
             } else if (this.isVisuallyInflating()) {
                 animation = getInflationAnimation(stage);
